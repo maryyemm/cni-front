@@ -1,0 +1,338 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-name">{{ 'admin.brandName' | translate }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">{{ 'common.navigation' | translate }}</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-chart-line nav-icon"></i>
+              <span>{{ 'admin.menu.dashboard' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/cycles" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>{{ 'admin.menu.cycles' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/formateurs" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-chalkboard-teacher nav-icon"></i>
+              <span>{{ 'admin.menu.formateurs' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>{{ 'admin.menu.participants' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/etudiants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user-graduate nav-icon"></i>
+              <span>{{ 'admin.menu.students' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card">
+        <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
+        <div class="user-info">
+          <span class="user-name">{{ 'admin.profile.admin' | translate }}</span>
+          <span class="user-role">{{ 'admin.profile.superAdmin' | translate }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>{{ 'common.logout' | translate }}</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>{{ 'admin.students.title' | translate }}</h1>
+        <p class="header-subtitle">{{ 'admin.students.subtitle' | translate }}</p>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+
+      <!-- Flash messages -->
+      <div class="flash-success" *ngIf="successMessage">
+        <i class="fas fa-check-circle"></i> {{ successMessage }}
+      </div>
+      <div class="flash-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Stats -->
+      <section class="stats-overview">
+        <div class="stat-card stat-primary">
+          <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-details">
+            <h3 class="stat-value">{{ etudiants.length }}</h3>
+            <p class="stat-label">Étudiants</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <div class="loading-state" *ngIf="loading">
+        <i class="fas fa-spinner fa-spin"></i> {{ 'common.loading' | translate }}
+      </div>
+
+      <!-- Table -->
+      <section class="table-section" *ngIf="!loading && etudiants.length > 0">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-list"></i> Étudiants inscrits</h2>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{{ 'admin.students.labels.photo' | translate }}</th>
+                <th>{{ 'admin.students.labels.name' | translate }}</th>
+                <th>{{ 'admin.students.labels.email' | translate }}</th>
+                <th>{{ 'admin.students.labels.phone' | translate }}</th>
+                <th>{{ 'admin.students.labels.formations' | translate }}</th>
+                <th>{{ 'admin.students.labels.enrolled' | translate }}</th>
+                <th>{{ 'admin.students.labels.actions' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of etudiants">
+                <td>
+                  <div class="avatar">
+                    <img *ngIf="e.image; else fallback" [src]="e.image" [alt]="e.nom_complet" />
+                    <ng-template #fallback><i class="fas fa-user"></i></ng-template>
+                  </div>
+                </td>
+                <td><strong>{{ e.nom_complet }}</strong></td>
+                <td>{{ e.email }}</td>
+                <td>{{ e.telephone || '—' }}</td>
+                <td>{{ e.formations_count }}</td>
+                <td>{{ e.created_at | date:'dd/MM/yyyy' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn view"   title="Voir"       (click)="openDetail(e)"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn edit"   title="Modifier"   (click)="openEdit(e)"><i class="fas fa-pen"></i></button>
+                    <button class="icon-btn delete" title="Supprimer"  (click)="openDelete(e)"><i class="fas fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Empty -->
+      <div class="empty-state" *ngIf="!loading && etudiants.length === 0">
+        <div class="empty-icon"><i class="fas fa-user-graduate"></i></div>
+        <h3>{{ 'admin.students.labels.noStudents' | translate }}</h3>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══ Detail overlay ══ -->
+<div class="overlay" *ngIf="selectedEtudiant" (click)="closeDetail()">
+  <div class="detail-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeDetail()"><i class="fas fa-times"></i></button>
+    <div class="detail-avatar">
+      <img *ngIf="selectedEtudiant.image; else detailFallback" [src]="selectedEtudiant.image" [alt]="selectedEtudiant.nom_complet" />
+      <ng-template #detailFallback><i class="fas fa-user"></i></ng-template>
+    </div>
+    <h2>{{ selectedEtudiant.nom_complet }}</h2>
+    <div class="detail-info">
+      <div class="info-row"><i class="fas fa-envelope"></i> {{ selectedEtudiant.email }}</div>
+      <div class="info-row"><i class="fas fa-phone"></i> {{ selectedEtudiant.telephone || '—' }}</div>
+      <div class="info-row"><i class="fas fa-book"></i> {{ selectedEtudiant.formations_count }} formation(s)</div>
+      <div class="info-row"><i class="fas fa-calendar"></i> Inscrit le {{ selectedEtudiant.created_at | date:'dd/MM/yyyy' }}</div>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-action btn-edit-action" (click)="closeDetail(); openEdit(selectedEtudiant!)">
+        <i class="fas fa-pen"></i> Modifier
+      </button>
+      <button class="btn-action btn-delete-action" (click)="closeDetail(); openDelete(selectedEtudiant!)">
+        <i class="fas fa-trash"></i> Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Edit overlay ══ -->
+<div class="overlay" *ngIf="editingEtudiant" (click)="closeEdit()">
+  <div class="edit-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeEdit()"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user-edit"></i> Modifier l'étudiant</h2>
+
+    <label class="avatar-upload-label">
+      <div class="avatar-preview-large">
+        <img *ngIf="editImagePreview" [src]="editImagePreview" alt="preview" />
+        <i *ngIf="!editImagePreview" class="fas fa-camera"></i>
+      </div>
+      <span class="avatar-upload-hint">Changer la photo</span>
+      <input type="file" accept="image/*" (change)="onEditImageChange($event)" hidden />
+    </label>
+
+    <div class="edit-form">
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" [(ngModel)]="editForm.nom_complet" placeholder="Nom complet" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="editForm.email" placeholder="Email" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="editForm.telephone" placeholder="Téléphone" />
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <button class="btn-cancel" (click)="closeEdit()">Annuler</button>
+      <button class="btn-save" (click)="saveEdit()" [disabled]="saving">
+        <i class="fas fa-spinner fa-spin" *ngIf="saving"></i>
+        <i class="fas fa-check" *ngIf="!saving"></i>
+        {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Delete confirm overlay ══ -->
+<div class="overlay" *ngIf="deletingEtudiant" (click)="closeDelete()">
+  <div class="confirm-panel" (click)="$event.stopPropagation()">
+    <div class="confirm-icon"><i class="fas fa-trash"></i></div>
+    <h3>Supprimer l'étudiant ?</h3>
+    <p>Êtes-vous sûr de vouloir supprimer <strong>{{ deletingEtudiant.nom_complet }}</strong> ? Cette action est irréversible.</p>
+    <div class="panel-actions">
+      <button class="btn-cancel" (click)="closeDelete()">Annuler</button>
+      <button class="btn-delete-confirm" (click)="confirmDelete()" [disabled]="deleting">
+        <i class="fas fa-spinner fa-spin" *ngIf="deleting"></i>
+        <i class="fas fa-trash" *ngIf="!deleting"></i>
+        {{ deleting ? 'Suppression…' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>
+<!-- ══ Detail overlay ══ -->
+<div class="overlay" *ngIf="selectedEtudiant" (click)="closeDetail()">
+  <div class="detail-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeDetail()"><i class="fas fa-times"></i></button>
+
+    <div class="detail-avatar">
+      <img *ngIf="selectedEtudiant.image; else detailFallback"
+           [src]="selectedEtudiant.image" [alt]="selectedEtudiant.nom_complet" />
+      <ng-template #detailFallback><i class="fas fa-user"></i></ng-template>
+    </div>
+
+    <h2>{{ selectedEtudiant.nom_complet }}</h2>
+
+    <div class="detail-info">
+      <div class="info-row"><i class="fas fa-envelope"></i> {{ selectedEtudiant.email }}</div>
+      <div class="info-row"><i class="fas fa-phone"></i> {{ selectedEtudiant.telephone || '—' }}</div>
+      <div class="info-row"><i class="fas fa-book"></i> {{ selectedEtudiant.formations_count }} formation(s)</div>
+      <div class="info-row"><i class="fas fa-calendar"></i> Inscrit le {{ selectedEtudiant.created_at | date:'dd/MM/yyyy' }}</div>
+    </div>
+
+    <!-- Certificates section -->
+    <div class="certificates-section">
+      <h3 class="certs-title"><i class="fas fa-award"></i> Certificats</h3>
+
+      <div *ngIf="certificatesLoading" class="certs-loading">
+        <i class="fas fa-spinner fa-spin"></i> Chargement…
+      </div>
+
+      <div *ngIf="!certificatesLoading && certificates.length === 0" class="certs-empty">
+        Aucun certificat délivré.
+      </div>
+
+      <div *ngFor="let cert of certificates" class="certificate-card">
+        <div class="cert-info">
+          <span class="cert-title">{{ cert.titre }}</span>
+          <span class="cert-meta">{{ cert.cycle_theme || '—' }} · {{ cert.issued_at | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <button class="btn-download-cert" (click)="downloadCertificate(cert)" title="Télécharger">
+          <i class="fas fa-download"></i> PDF
+        </button>
+      </div>  
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-action btn-edit-action" (click)="closeDetail(); openEdit(selectedEtudiant!)">
+        <i class="fas fa-pen"></i> Modifier
+      </button>
+      <button class="btn-action btn-delete-action" (click)="closeDetail(); openDelete(selectedEtudiant!)">
+        <i class="fas fa-trash"></i> Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+<div *ngFor="let cert of certificates" class="certificate-card">
+  <h3>{{ cert.titre }}</h3>
+  <p>{{ cert.cycle_theme }}</p>
+  <a [href]="cert.file_url" target="_blank">Télécharger le certificat</a>
+</div>
+<div *ngIf="isModalOpen" class="cert-modal-overlay">
+  <div class="cert-modal-card">
+    
+    <div class="cert-modal-header">
+      <span class="cert-badge-star">✹</span>
+      <h2>Envoyer un certificat</h2>
+    </div>
+    
+    <div class="cert-modal-meta-info">
+      <p><strong>Participant :</strong> {{ selectedParticipant?.nom_complet }}</p>
+      <p><strong>Formation :</strong> {{ selectedFormation?.nom_formation }}</p>
+    </div>
+    
+    <div class="cert-modal-body">
+      <div class="cert-input-group">
+        <label>Titre du certificat *</label>
+        <input
+  type="text"
+  [(ngModel)]="certifTitre"
+  class="cert-custom-input"
+  placeholder="Certificat de participation..."
+>
+      </div>
+      
+      <div class="cert-input-group">
+        <label>Description (optionnel)</label>
+<textarea
+  [(ngModel)]="certifDesc"
+  class="cert-custom-textarea"
+  placeholder="Ex: A complété avec succès la formation..."
+></textarea>      </div>
+    </div>
+    
+    <div class="cert-modal-footer">
+      <button type="button" (click)="closeModal()" class="cert-btn cert-btn-secondary">Annuler</button>
+<button
+  class="icon-btn view"
+  title="Envoyer certificat"
+  (click)="e && openCertificateModal(e)"
+>
+  <i class="fas fa-award"></i>
+</button>        <span class="send-icon">➔</span> Envoyer
+      
+    </div>
+
+  </div>
+</div>

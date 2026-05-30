@@ -1,0 +1,59 @@
+<div class="user-layout">
+  <app-user-sidebar></app-user-sidebar>
+
+  <main class="user-main">
+    <header class="user-topbar">
+      <div class="topbar-left">
+        <h1>Mon Profil</h1>
+        <p class="page-subtitle">Mettez à jour vos informations personnelles</p>
+      </div>
+    </header>
+
+    <div class="user-content">
+      <section class="profile-form-card">
+        <div class="flash-message flash-success" *ngIf="successMessage">{{ successMessage }}</div>
+        <div class="flash-message flash-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <form (ngSubmit)="submit()" [formGroup]="profileForm">
+          <div class="form-group avatar-upload">
+            <label for="photoFile">
+              <div class="avatar-preview">
+                <img *ngIf="photoPreview; else cameraIcon" [src]="photoPreview" alt="Aperçu photo" />
+                <ng-template #cameraIcon><i class="fas fa-camera"></i></ng-template>
+              </div>
+              <span>Changer la photo</span>
+            </label>
+            <input id="photoFile" type="file" accept="image/*" (change)="onPhotoChange($event)" hidden />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nom complet</label>
+              <input type="text" formControlName="nom_complet" />
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" formControlName="email" />
+            </div>
+
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="text" formControlName="telephone" />
+            </div>
+
+            <div class="form-group">
+              <label>Mot de passe (laisser vide pour garder l'actuel)</label>
+              <input type="password" formControlName="password" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-save" [disabled]="isLoading">
+            <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+            {{ isLoading ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>

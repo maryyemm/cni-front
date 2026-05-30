@@ -1,0 +1,699 @@
+<div class="formateur-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chalkboard-teacher"></i></div>
+        <span class="brand-name">CNI Learning</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">Navigation</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/formateur/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+              <i class="fas fa-house nav-icon"></i>
+              <span>Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/formations" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>Mes Formations</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>Participants</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/support-cours" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-file-alt nav-icon"></i>
+              <span>Support de cours</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/profile" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user nav-icon"></i>
+              <span>Mon Profil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card" *ngIf="authService.currentUser$ | async as user">
+        <div class="user-avatar">
+          <img *ngIf="user.image; else avatarFallback" [src]="user.image" [alt]="user.nom_complet" />
+          <ng-template #avatarFallback>
+            <span>{{ user.nom_complet?.charAt(0)?.toUpperCase() }}</span>
+          </ng-template>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ user.nom_complet }}</span>
+          <span class="user-role">Formateur</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="formateur-main">
+    <header class="formateur-header">
+      <div>
+        <h1>Mes Formations</h1>
+        <p>{{ cycles.length }} formation(s) disponible(s)</p>
+      </div>
+      <button class="btn-create" (click)="openCreate()" *ngIf="mode === 'list' && isValidated">
+        <i class="fas fa-plus"></i> Nouvelle formation
+      </button>
+      <button class="btn-back" (click)="close()" *ngIf="mode !== 'list'">
+        <i class="fas fa-arrow-left"></i> Retour
+      </button>
+    </header>
+
+    <!-- Validation status banner -->
+    <div class="validation-banner" *ngIf="!isLoading && currentStatut !== 'validated' && mode === 'list'">
+      <i class="fas"
+         [class.fa-clock]="currentStatut === 'pending'"
+         [class.fa-times-circle]="currentStatut === 'rejected'"></i>
+      <span *ngIf="currentStatut === 'pending'">
+        Votre compte est en attente de validation par l'administrateur. Vous ne pouvez pas encore créer de formations.
+        <a routerLink="/formateur/profile">Déposez votre CV</a> ou envoyez un message à l'admin.
+      </span>
+      <span *ngIf="currentStatut === 'rejected'">
+        Votre compte a été rejeté. Contactez l'administrateur via votre <a routerLink="/formateur/profile">profil</a>.
+      </span>
+    </div>
+
+    <!-- Flash messages (list view) -->
+    <div class="flash-success" *ngIf="successMessage && mode === 'list'">
+      <i class="fas fa-check-circle"></i> {{ successMessage }}
+    </div>
+
+    <!-- ══ CREATE FORM ══ -->
+    <section class="form-card" *ngIf="mode === 'create'">
+      <h2>Créer une formation</h2>
+
+      <div class="flash-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Numéro d'activité *</label>
+            <input type="text" formControlName="num_act" placeholder="ex: ACT-2024-01" />
+          </div>
+          <div class="form-group">
+            <label>Salle *</label>
+            <input type="number" formControlName="num_salle" placeholder="ex: 12" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Thème / Titre *</label>
+          <input type="text" formControlName="theme" placeholder="Titre de la formation" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date de début *</label>
+            <input type="date" formControlName="date_deb" />
+          </div>
+          <div class="form-group">
+            <label>Date de fin *</label>
+            <input type="date" formControlName="date_fin" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Formateur 1</label>
+            <select formControlName="for1">
+              <option value="">— Sélectionner —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Formateur 2</label>
+            <select formControlName="for2">
+              <option value="">— Optionnel —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Formateur 3</label>
+            <select formControlName="for3">
+              <option value="">— Optionnel —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Image upload -->
+        <div class="form-group">
+          <label>Image de la formation</label>
+          <label class="image-upload-label" [class.has-image]="imagePreview">
+            <img *ngIf="imagePreview" [src]="imagePreview" alt="aperçu" />
+            <div class="upload-placeholder" *ngIf="!imagePreview">
+              <i class="fas fa-image"></i>
+              <span>Cliquer pour ajouter une image</span>
+            </div>
+            <input type="file" accept="image/*" (change)="onImageChange($event)" hidden />
+          </label>
+        </div>
+
+        <section class="modules-manager">
+          <h3><i class="fas fa-list-ul"></i> Modules à ajouter maintenant (optionnel)</h3>
+
+          <div class="module-form" [formGroup]="createModuleForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Titre du module *</label>
+                <input type="text" formControlName="titre" placeholder="Ex: Module 1 - Introduction" />
+              </div>
+              <div class="form-group">
+                <label>Ordre *</label>
+                <input type="number" formControlName="ordre" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Note moyenne (%)</label>
+                <input type="number" formControlName="note_moyenne" min="0" max="100" step="0.01" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" formControlName="description" placeholder="Description du module" />
+            </div>
+
+            <label class="module-checkbox">
+              <input type="checkbox" formControlName="is_terminee" />
+              <span>Module terminé</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="button" class="btn-submit" [disabled]="createModuleForm.invalid" (click)="addDraftModule()">
+                Ajouter ce module
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-state" *ngIf="draftModules.length === 0">
+            <i class="fas fa-layer-group"></i>
+            <p>Aucun module préparé.</p>
+          </div>
+
+          <div class="module-list" *ngIf="draftModules.length > 0">
+            <article class="module-card" *ngFor="let module of draftModules">
+              <header class="module-card-header">
+                <div>
+                  <h4>{{ module.ordre }}. {{ module.titre }}</h4>
+                  <p *ngIf="module.description">{{ module.description }}</p>
+                </div>
+                <div class="module-status-group">
+                  <span class="status-badge" [class.active]="module.is_terminee" [class.upcoming]="!module.is_terminee">
+                    {{ module.is_terminee ? 'Terminée' : 'En cours' }}
+                  </span>
+                  <span class="module-note" *ngIf="module.note_moyenne !== null">
+                    Note: {{ module.note_moyenne }}%
+                  </span>
+                </div>
+              </header>
+
+              <div class="module-actions">
+                <button type="button" class="icon-btn done" (click)="toggleDraftModuleTerminee(module.tempId)" title="Basculer terminé">
+                  <i class="fas" [class.fa-check-circle]="!module.is_terminee" [class.fa-undo]="module.is_terminee"></i>
+                </button>
+                <button type="button" class="icon-btn delete" (click)="removeDraftModule(module.tempId)" title="Supprimer module">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+
+              <div class="resource-upload">
+                <input type="text" [(ngModel)]="draftResourceTitles[module.tempId]" [ngModelOptions]="{ standalone: true }" placeholder="Titre de la ressource" />
+                <input type="file" (change)="onDraftResourceFileChange(module.tempId, $event)" />
+                <button class="btn-submit" type="button" (click)="addDraftResource(module.tempId)">Ajouter ressource</button>
+              </div>
+
+              <ul class="resource-list" *ngIf="module.resources.length > 0">
+                <li *ngFor="let resource of module.resources">
+                  <span><i class="fas fa-file"></i> {{ resource.titre }} ({{ resource.file.name }})</span>
+                  <button type="button" class="icon-btn delete" (click)="removeDraftResource(module.tempId, resource.tempId)" title="Supprimer ressource">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="close()">Annuler</button>
+          <button type="submit" class="btn-submit" [disabled]="form.invalid || isSubmitting">
+            <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting"></i>
+            {{ isSubmitting ? 'Enregistrement...' : 'Créer' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ══ DETAIL VIEW (read-only) ══ -->
+    <section class="detail-card" *ngIf="mode === 'detail' && selectedCycle">
+      <div class="detail-header">
+        <div>
+          <span class="cycle-badge">{{ selectedCycle.num_act }}</span>
+          <h2>{{ selectedCycle.theme }}</h2>
+        </div>
+        <div class="detail-header-actions">
+          <span class="status-badge" [class]="getStatus(selectedCycle)">
+            {{ getStatus(selectedCycle) === 'active' ? 'En cours' : getStatus(selectedCycle) === 'upcoming' ? 'À venir' : 'Terminée' }}
+          </span>
+          <button class="btn-done" *ngIf="getStatus(selectedCycle) !== 'terminee'"
+                  (click)="marquerTerminee(selectedCycle)">
+            <i class="fas fa-check"></i> Marquer terminée
+          </button>
+          <button class="btn-edit" (click)="openEdit(selectedCycle)">
+            <i class="fas fa-pen"></i> Modifier
+          </button>
+          <button class="btn-delete" (click)="askDelete(selectedCycle); close()">
+            <i class="fas fa-trash"></i> Supprimer
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-image" *ngIf="selectedCycle.image">
+        <img [src]="selectedCycle.image" alt="Image de la formation" />
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-hashtag"></i> N° Activité</span>
+          <span class="detail-value">{{ selectedCycle.num_act }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-door-open"></i> Salle</span>
+          <span class="detail-value">{{ selectedCycle.num_salle }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-calendar-alt"></i> Date de début</span>
+          <span class="detail-value">{{ selectedCycle.date_deb | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label"><i class="fas fa-calendar-check"></i> Date de fin</span>
+          <span class="detail-value">{{ selectedCycle.date_fin | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="detail-item" *ngIf="selectedCycle.for1">
+          <span class="detail-label"><i class="fas fa-user-tie"></i> Formateur 1</span>
+          <span class="detail-value">{{ selectedCycle.for1 }}</span>
+        </div>
+        <div class="detail-item" *ngIf="selectedCycle.for2">
+          <span class="detail-label"><i class="fas fa-user-tie"></i> Formateur 2</span>
+          <span class="detail-value">{{ selectedCycle.for2 }}</span>
+        </div>
+        <div class="detail-item" *ngIf="selectedCycle.for3">
+          <span class="detail-label"><i class="fas fa-user-tie"></i> Formateur 3</span>
+          <span class="detail-value">{{ selectedCycle.for3 }}</span>
+        </div>
+      </div>
+
+      <section class="modules-manager">
+        <h3><i class="fas fa-list-ul"></i> Modules de la formation</h3>
+
+        <div class="flash-success" *ngIf="moduleSuccessMessage">
+          <i class="fas fa-check-circle"></i> {{ moduleSuccessMessage }}
+        </div>
+        <div class="flash-error" *ngIf="moduleErrorMessage">
+          <i class="fas fa-exclamation-circle"></i> {{ moduleErrorMessage }}
+        </div>
+
+        <form class="module-form" [formGroup]="moduleForm" (ngSubmit)="submitModule()">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Titre du module *</label>
+              <input type="text" formControlName="titre" placeholder="Ex: Module 1 - Introduction" />
+            </div>
+            <div class="form-group">
+              <label>Ordre *</label>
+              <input type="number" formControlName="ordre" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Note moyenne (%)</label>
+              <input type="number" formControlName="note_moyenne" min="0" max="100" step="0.01" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" formControlName="description" placeholder="Description du module" />
+          </div>
+
+          <label class="module-checkbox">
+            <input type="checkbox" formControlName="is_terminee" />
+            <span>Module terminé</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" *ngIf="editingModuleId" (click)="cancelEditModule()">Annuler</button>
+            <button type="submit" class="btn-submit" [disabled]="moduleForm.invalid || isModuleSubmitting">
+              <i class="fas fa-spinner fa-spin" *ngIf="isModuleSubmitting"></i>
+              {{ editingModuleId ? 'Mettre à jour le module' : 'Ajouter le module' }}
+            </button>
+          </div>
+        </form>
+
+        <div class="loading" *ngIf="isModulesLoading">
+          <i class="fas fa-spinner fa-spin"></i> Chargement des modules...
+        </div>
+
+        <div class="empty-state" *ngIf="!isModulesLoading && modules.length === 0">
+          <i class="fas fa-layer-group"></i>
+          <p>Aucun module ajouté pour cette formation.</p>
+        </div>
+
+        <div class="module-list" *ngIf="!isModulesLoading && modules.length > 0">
+          <article class="module-card" *ngFor="let module of modules">
+            <header class="module-card-header">
+              <div>
+                <h4>{{ module.ordre }}. {{ module.titre }}</h4>
+                <p *ngIf="module.description">{{ module.description }}</p>
+              </div>
+              <div class="module-status-group">
+                <span class="status-badge" [class.active]="module.is_terminee" [class.upcoming]="!module.is_terminee">
+                  {{ module.is_terminee ? 'Terminée' : 'En cours' }}
+                </span>
+                <span class="module-note" *ngIf="module.note_moyenne !== null && module.note_moyenne !== undefined">
+                  Note: {{ module.note_moyenne }}%
+                </span>
+              </div>
+            </header>
+
+            <div class="module-actions">
+              <button class="icon-btn done" (click)="toggleModuleTerminee(module)" title="Basculer terminé">
+                <i class="fas" [class.fa-check-circle]="!module.is_terminee" [class.fa-undo]="module.is_terminee"></i>
+              </button>
+              <button class="icon-btn edit" (click)="startEditModule(module)" title="Modifier module">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="icon-btn delete" (click)="deleteModule(module)" title="Supprimer module">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+
+            <div class="resource-upload">
+              <input type="text" [(ngModel)]="resourceTitles[module.id]" [ngModelOptions]="{ standalone: true }" placeholder="Titre de la ressource" />
+              <input type="file" (change)="onResourceFileChange(module.id, $event)" />
+              <button class="btn-submit" type="button" (click)="uploadResource(module)">Ajouter ressource</button>
+            </div>
+
+            <ul class="resource-list" *ngIf="module.resources.length > 0">
+              <li *ngFor="let resource of module.resources">
+                <a [href]="resource.fichier" target="_blank" rel="noopener noreferrer">
+                  <i class="fas fa-file-download"></i> {{ resource.titre }}
+                </a>
+                <button class="icon-btn delete" (click)="deleteResource(resource)" title="Supprimer ressource">
+                  <i class="fas fa-times"></i>
+                </button>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="participants-grading">
+        <div class="participants-grading-header">
+          <h3><i class="fas fa-user-graduate"></i> Participants & Notes par module</h3>
+          <button type="button" class="btn-refresh" (click)="loadParticipantsAndNotes()">
+            <i class="fas fa-rotate-right"></i> Actualiser
+          </button>
+        </div>
+
+        <div class="flash-success" *ngIf="participantsSuccessMessage">
+          <i class="fas fa-check-circle"></i> {{ participantsSuccessMessage }}
+        </div>
+        <div class="flash-error" *ngIf="participantsErrorMessage">
+          <i class="fas fa-exclamation-circle"></i> {{ participantsErrorMessage }}
+        </div>
+
+        <div class="loading" *ngIf="participantsLoading">
+          <i class="fas fa-spinner fa-spin"></i> Chargement des participants...
+        </div>
+
+        <div class="empty-state" *ngIf="!participantsLoading && cycleParticipants.length === 0">
+          <i class="fas fa-users-slash"></i>
+          <p>Aucun participant inscrit à cette formation.</p>
+        </div>
+
+        <div class="grading-layout" *ngIf="!participantsLoading && cycleParticipants.length > 0">
+          <aside class="participants-list">
+            <button
+              type="button"
+              class="participant-item"
+              *ngFor="let participant of cycleParticipants"
+              [class.active]="participant.id === selectedParticipantId"
+              (click)="selectParticipant(participant.id)">
+              <div class="participant-avatar">
+                <img *ngIf="participant.image; else fallbackAvatar" [src]="participant.image" [alt]="participant.nom_complet" />
+                <ng-template #fallbackAvatar><i class="fas fa-user"></i></ng-template>
+              </div>
+              <div class="participant-meta">
+                <strong>{{ participant.nom_complet }}</strong>
+                <span>{{ participant.email }}</span>
+              </div>
+            </button>
+          </aside>
+
+          <section class="participant-grades" *ngIf="selectedParticipant as participant">
+            <header class="participant-grades-header">
+              <h4>{{ participant.nom_complet }}</h4>
+              <p>Affectez une note pour chaque module de cette formation</p>
+              <div class="participant-summary-chips">
+                <span class="summary-chip"><i class="fas fa-pen"></i> {{ getParticipantGradedModulesCount(participant.id) }}/{{ modules.length }} modules notés</span>
+                <span class="summary-chip"><i class="fas fa-chart-line"></i> Moyenne: {{ getParticipantAverageNote(participant.id) }}</span>
+              </div>
+            </header>
+
+            <div class="participant-module-grid" *ngIf="modules.length > 0">
+              <article class="participant-module-card" *ngFor="let module of modules">
+                <div class="participant-module-main">
+                  <h5>{{ module.ordre }}. {{ module.titre }}</h5>
+                  <p *ngIf="module.description">{{ module.description }}</p>
+                </div>
+
+                <div class="participant-module-actions">
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    class="note-input"
+                    [value]="getParticipantNoteValue(participant.id, module.id)"
+                    (input)="updateParticipantNoteDraft(participant.id, module.id, $any($event.target).value)"
+                    placeholder="Note /100" />
+                  <button
+                    type="button"
+                    class="btn-submit btn-save-note"
+                    [disabled]="savingNoteKey === getNoteKey(participant.id, module.id)"
+                    (click)="saveParticipantModuleNote(participant.id, module.id)">
+                    <i class="fas fa-spinner fa-spin" *ngIf="savingNoteKey === getNoteKey(participant.id, module.id)"></i>
+                    Enregistrer
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-state compact" *ngIf="modules.length === 0">
+              <i class="fas fa-layer-group"></i>
+              <p>Ajoutez des modules pour commencer la saisie des notes.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══ EDIT FORM ══ -->
+    <section class="form-card" *ngIf="mode === 'edit' && selectedCycle">
+      <h2>Modifier la formation</h2>
+
+      <div class="flash-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Numéro d'activité *</label>
+            <input type="text" formControlName="num_act" placeholder="ex: ACT-2024-01" />
+          </div>
+          <div class="form-group">
+            <label>Salle *</label>
+            <input type="number" formControlName="num_salle" placeholder="ex: 12" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Thème / Titre *</label>
+          <input type="text" formControlName="theme" placeholder="Titre de la formation" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date de début *</label>
+            <input type="date" formControlName="date_deb" />
+          </div>
+          <div class="form-group">
+            <label>Date de fin *</label>
+            <input type="date" formControlName="date_fin" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Formateur 1</label>
+            <select formControlName="for1">
+              <option value="">— Sélectionner —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Formateur 2</label>
+            <select formControlName="for2">
+              <option value="">— Optionnel —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Formateur 3</label>
+            <select formControlName="for3">
+              <option value="">— Optionnel —</option>
+              <option *ngFor="let f of formateursList" [value]="f.nom_prenom">{{ f.nom_prenom }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Image upload -->
+        <div class="form-group">
+          <label>Image de la formation</label>
+          <label class="image-upload-label" [class.has-image]="imagePreview">
+            <img *ngIf="imagePreview" [src]="imagePreview" alt="aperçu" />
+            <div class="upload-placeholder" *ngIf="!imagePreview">
+              <i class="fas fa-image"></i>
+              <span>Cliquer pour changer l'image</span>
+            </div>
+            <input type="file" accept="image/*" (change)="onImageChange($event)" hidden />
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="close()">Annuler</button>
+          <button type="submit" class="btn-submit" [disabled]="form.invalid || isSubmitting">
+            <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting"></i>
+            {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ══ CYCLES TABLE ══ -->
+    <section class="formations-list" *ngIf="mode === 'list'">
+      <div class="loading" *ngIf="isLoading">
+        <i class="fas fa-spinner fa-spin"></i> Chargement...
+      </div>
+
+      <div class="empty-state" *ngIf="!isLoading && cycles.length === 0">
+        <i class="fas fa-book-open"></i>
+        <p>Aucune formation pour le moment.</p>
+        <button class="btn-create" (click)="openCreate()">
+          <i class="fas fa-plus"></i> Créer la première
+        </button>
+      </div>
+
+      <div class="table-wrapper" *ngIf="!isLoading && cycles.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>N° Activité</th>
+              <th>Thème</th>
+              <th>Date début</th>
+              <th>Date fin</th>
+              <th>Salle</th>
+              <th>Formateurs</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cycle of cycles">
+              <td>
+                <div class="table-thumb">
+                  <img *ngIf="cycle.image" [src]="cycle.image" alt="img" />
+                  <i *ngIf="!cycle.image" class="fas fa-image no-img-icon"></i>
+                </div>
+              </td>
+              <td><span class="cycle-badge">{{ cycle.num_act }}</span></td>
+              <td class="theme-cell">{{ cycle.theme }}</td>
+              <td>{{ cycle.date_deb | date:'dd/MM/yyyy' }}</td>
+              <td>{{ cycle.date_fin | date:'dd/MM/yyyy' }}</td>
+              <td>{{ cycle.num_salle }}</td>
+              <td class="formateurs-cell">
+                {{ cycle.for1 }}{{ cycle.for2 ? ', ' + cycle.for2 : '' }}{{ cycle.for3 ? ', ' + cycle.for3 : '' }}
+              </td>
+              <td>
+                <span class="status-badge" [class]="getStatus(cycle)">
+                  {{ getStatus(cycle) === 'active' ? 'En cours' : getStatus(cycle) === 'upcoming' ? 'À venir' : 'Terminée' }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <button class="icon-btn view"   (click)="openDetail(cycle)" title="Détails">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="icon-btn edit"   (click)="openEdit(cycle)"   title="Modifier">
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button class="icon-btn done" *ngIf="getStatus(cycle) !== 'terminee'"
+                          (click)="marquerTerminee(cycle)" title="Marquer comme terminée">
+                    <i class="fas fa-check"></i>
+                  </button>
+                  <button class="icon-btn delete" (click)="askDelete(cycle)"  title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ══ DELETE CONFIRMATION OVERLAY ══ -->
+<div class="overlay" *ngIf="deleteTarget" (click)="cancelDelete()">
+  <div class="confirm-dialog" (click)="$event.stopPropagation()">
+    <div class="confirm-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3>Supprimer la formation ?</h3>
+    <p>« {{ deleteTarget.theme }} » sera supprimée définitivement.</p>
+    <div class="confirm-actions">
+      <button class="btn-cancel" (click)="cancelDelete()">Annuler</button>
+      <button class="btn-delete-confirm" (click)="confirmDelete()" [disabled]="isDeleting">
+        <i class="fas fa-spinner fa-spin" *ngIf="isDeleting"></i>
+        {{ isDeleting ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>

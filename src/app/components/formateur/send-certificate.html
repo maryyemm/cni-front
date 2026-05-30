@@ -1,0 +1,126 @@
+<div class="certificate-send-container">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+      </svg>
+    </div>
+
+    <h2>Envoyer un certificat</h2>
+
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="student-info-section">
+
+    <div class="info-item">
+      <span class="info-label">Participant</span>
+      <span class="info-value">{{ data.studentName }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="info-label">Formation</span>
+      <span class="info-value">{{ data.courseTitle }}</span>
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+  <form
+    [formGroup]="certificateForm"
+    (ngSubmit)="onSubmit()"
+    class="certificate-form">
+
+    <!-- TITRE -->
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>Titre du certificat</mat-label>
+
+      <input
+        matInput
+        formControlName="titre">
+
+      <mat-error *ngIf="submitted && titre?.errors?.['required']">
+        Le titre est obligatoire
+      </mat-error>
+
+      <mat-error *ngIf="submitted && titre?.errors?.['minlength']">
+        Minimum 5 caractères
+      </mat-error>
+
+    </mat-form-field>
+
+    <!-- DESCRIPTION -->
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>Description</mat-label>
+
+      <textarea
+        matInput
+        rows="5"
+        formControlName="description">
+      </textarea>
+
+      <mat-error *ngIf="submitted && description?.errors?.['required']">
+        La description est obligatoire
+      </mat-error>
+
+      <mat-error *ngIf="submitted && description?.errors?.['minlength']">
+        Minimum 10 caractères
+      </mat-error>
+
+    </mat-form-field>
+
+    <!-- INFO MESSAGE -->
+    <div class="info-message">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2v6z"/>
+      </svg>
+
+      <span>
+        Un certificat sera généré et envoyé au participant.
+      </span>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-group">
+
+      <button
+        mat-stroked-button
+        type="button"
+        class="btn-cancel"
+        (click)="onCancel()"
+        [disabled]="isLoading">
+
+        Annuler
+
+      </button>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="btn-send"
+        [disabled]="isLoading">
+
+        <mat-spinner
+          *ngIf="isLoading"
+          diameter="20">
+        </mat-spinner>
+
+        <span *ngIf="!isLoading">
+          Envoyer
+        </span>
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

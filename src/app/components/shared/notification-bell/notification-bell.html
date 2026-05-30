@@ -1,0 +1,40 @@
+<div class="notif-bell-wrapper">
+  <button class="notif-bell-btn" (click)="toggleDropdown()" [class.has-unread]="unreadCount > 0" title="Notifications">
+    <i class="fas fa-bell"></i>
+    <span class="notif-badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+  </button>
+
+  <div class="notif-dropdown" *ngIf="isOpen">
+    <div class="notif-dropdown-header">
+      <span class="notif-title">Notifications</span>
+      <button class="notif-mark-all" (click)="markAllAsRead()" *ngIf="unreadCount > 0">
+        Tout marquer lu
+      </button>
+    </div>
+
+    <div class="notif-list" *ngIf="notifications.length > 0; else emptyState">
+      <div
+        *ngFor="let notif of notifications"
+        class="notif-item"
+        [class.unread]="!notif.is_read"
+        (click)="markAsRead(notif, $event)"
+      >
+        <div class="notif-icon" [style.color]="getIconColor(notif.type)">
+          <i [class]="getIcon(notif.type)"></i>
+        </div>
+        <div class="notif-body">
+          <p class="notif-message">{{ notif.message }}</p>
+          <span class="notif-time">{{ formatDate(notif.created_at) }}</span>
+        </div>
+        <div class="notif-unread-dot" *ngIf="!notif.is_read"></div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="notif-empty">
+        <i class="fas fa-bell-slash"></i>
+        <p>Aucune notification</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

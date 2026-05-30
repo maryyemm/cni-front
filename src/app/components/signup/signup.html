@@ -1,0 +1,189 @@
+<div class="page-wrapper">
+
+  <div class="top-header">
+    <div class="logo-circle">
+      <img src="assets/images/cni-logo.jpg" alt="CNI" style="width:34px; height:34px; object-fit:contain;" />
+    </div>
+    <div>
+      <div class="org-name">Centre National de l'Informatique</div>
+      <div class="org-sub">Plateforme académique</div>
+    </div>
+  </div>
+
+  <div class="panels-row">
+    <div class="image-section">
+      <div class="image-content">
+        <h1>Centre National de l'Informatique</h1>
+        <p>Rejoignez notre plateforme académique et accédez à tous vos cours et ressources.</p>
+        <div class="benefits">
+          <div class="benefit">
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+              <strong>Accès aux cours en ligne</strong>
+              <p>Toutes vos formations disponibles 24h/24</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <i class="fas fa-users"></i>
+            <div>
+              <strong>Espace collaboratif</strong>
+              <p>Échangez avec vos formateurs et camarades</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <i class="fas fa-certificate"></i>
+            <div>
+              <strong>Suivi de progression</strong>
+              <p>Consultez vos résultats et attestations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Section droite : formulaire -->
+  <div class="form-section">
+    <div class="form-header">
+      <span class="cni-tag">CNI</span>
+      <h2>Créer un compte</h2>
+    </div>
+
+    <!-- Messages d'erreur -->
+    <div class="flash-message flash-error" *ngIf="errorMessages.length > 0">
+      <p *ngFor="let error of errorMessages">{{ error }}</p>
+    </div>
+
+    <!-- Message de succès -->
+    <div class="flash-message flash-success" *ngIf="successMessage">
+      <p>{{ successMessage }}</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+      <!-- Choix du rôle -->
+      <div class="role-selector">
+        <button type="button"
+          [class.active]="selectedRole === 'etudiant'"
+          (click)="setRole('etudiant')">
+          <i class="fas fa-user-graduate"></i> Étudiant
+        </button>
+        <button type="button"
+          [class.active]="selectedRole === 'formateur'"
+          (click)="setRole('formateur')">
+          <i class="fas fa-chalkboard-teacher"></i> Formateur
+        </button>
+      </div>
+
+      <!-- Photo de profil -->
+      <div class="photo-upload" (click)="fileInput.click()">
+        <div class="photo-preview" *ngIf="!photoPreview">
+          <i class="fas fa-camera"></i>
+          <span>Photo de profil</span>
+        </div>
+        <img [src]="photoPreview" *ngIf="photoPreview" alt="preview" />
+        <input #fileInput type="file" accept="image/*" (change)="onPhotoChange($event)" hidden />
+      </div>
+
+      <!-- Nom complet -->
+      <div class="form-group" [class.invalid]="f['nom_complet'].invalid && f['nom_complet'].touched">
+        <i class="fas fa-user"></i>
+        <input type="text" formControlName="nom_complet" placeholder="Nom complet" />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group" [class.invalid]="f['email'].invalid && f['email'].touched">
+        <i class="fas fa-envelope"></i>
+        <input type="email" formControlName="email" placeholder="Email" />
+      </div>
+
+      <!-- Date de naissance (étudiant uniquement) -->
+      <div class="form-group" *ngIf="selectedRole === 'etudiant'"
+           [class.invalid]="f['date_naissance'].invalid && f['date_naissance'].touched">
+        <i class="fas fa-calendar"></i>
+        <input type="date" formControlName="date_naissance" />
+      </div>
+
+      <!-- Scolarité (étudiant uniquement) -->
+      <div class="form-group" *ngIf="selectedRole === 'etudiant'"
+           [class.invalid]="f['scolarite'].invalid && f['scolarite'].touched">
+        <i class="fas fa-book"></i>
+        <select formControlName="scolarite">
+          <option value="" disabled selected>Niveau de scolarité</option>
+          <option value="baccalaureat">Baccalauréat</option>
+          <option value="licence">Licence</option>
+          <option value="master">Master</option>
+          <option value="ingenieur">Ingénieur</option>
+          <option value="doctorat">Doctorat</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <!-- Spécialité (étudiant uniquement) -->
+      <div class="form-group" *ngIf="selectedRole === 'etudiant'"
+           [class.invalid]="f['specialite'].invalid && f['specialite'].touched">
+        <i class="fas fa-layer-group"></i>
+        <input type="text" formControlName="specialite" placeholder="Spécialité (ex: Informatique, Réseaux...)" />
+      </div>
+
+      <!-- Formations d'intérêt (étudiant uniquement) -->
+      <div class="interests-section" *ngIf="selectedRole === 'etudiant'">
+        <div class="interests-header">
+          <i class="fas fa-check-square"></i>
+          <span>Formations qui vous intéressent</span>
+        </div>
+
+        <div class="interests-loading" *ngIf="formationsLoading">
+          <i class="fas fa-spinner fa-spin"></i> Chargement des formations...
+        </div>
+
+        <div class="interests-empty" *ngIf="!formationsLoading && availableFormations.length === 0">
+          Aucune formation disponible pour le moment.
+        </div>
+
+        <div class="interests-list" *ngIf="!formationsLoading && availableFormations.length > 0">
+          <label class="interest-item" *ngFor="let formation of availableFormations">
+            <input
+              type="checkbox"
+              [checked]="isFormationSelected(formation.id)"
+              (change)="toggleFormationInterest(formation.id)"
+            />
+            <div class="interest-content">
+              <strong>{{ formation.theme }}</strong>
+              <small>{{ formation.num_act }} • {{ formation.date_deb | date:'dd/MM/yyyy' }}</small>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group" [class.invalid]="f['telephone'].invalid && f['telephone'].touched">
+        <i class="fas fa-phone"></i>
+        <input type="tel" formControlName="telephone" placeholder="Numéro de téléphone" />
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="form-group" [class.invalid]="f['password'].invalid && f['password'].touched">
+        <i class="fas fa-lock"></i>
+        <input type="password" formControlName="password" placeholder="Mot de passe (8 caractères min)" />
+      </div>
+
+      <!-- Confirmer mot de passe -->
+      <div class="form-group" [class.invalid]="f['confirm_password'].errors?.['passwordMismatch'] && f['confirm_password'].touched">
+        <i class="fas fa-lock"></i>
+        <input type="password" formControlName="confirm_password" placeholder="Confirmer le mot de passe" />
+      </div>
+
+      <button type="submit" [disabled]="isLoading">
+        <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+        <i class="fas fa-user-plus" *ngIf="!isLoading"></i>
+        {{ isLoading ? 'Inscription...' : 'S\'inscrire' }}
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      <p>Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
+    </div>
+  </div>
+
+</div>

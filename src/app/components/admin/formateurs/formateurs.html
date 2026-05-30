@@ -1,0 +1,325 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-name">{{ 'admin.brandName' | translate }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">{{ 'common.navigation' | translate }}</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/admin/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+              <i class="fas fa-chart-line nav-icon"></i>
+              <span>{{ 'admin.menu.dashboard' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/cycles" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>{{ 'admin.menu.cycles' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/formateurs" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-chalkboard-teacher nav-icon"></i>
+              <span>{{ 'admin.menu.formateurs' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>{{ 'admin.menu.participants' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/etudiants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user-graduate nav-icon"></i>
+              <span>{{ 'admin.menu.students' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card">
+        <div class="user-avatar">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ 'admin.profile.admin' | translate }}</span>
+          <span class="user-role">{{ 'admin.profile.superAdmin' | translate }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>{{ 'common.logout' | translate }}</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>{{ 'admin.formateurs.title' | translate }}</h1>
+        <p class="header-subtitle">{{ 'admin.formateurs.subtitle' | translate }}</p>
+      </div>
+      <div class="header-right">
+        <app-notification-bell></app-notification-bell>
+        <div class="admin-profile">
+          <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+          <div class="profile-info">
+            <span class="profile-name">Administrateur</span>
+            <span class="profile-role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+
+      <div *ngIf="successMessage" class="flash-success">
+        <i class="fas fa-check-circle"></i> {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="flash-error">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-bar">
+        <button class="tab-btn" [class.active]="activeTab === 'list'" (click)="activeTab = 'list'">
+          <i class="fas fa-list"></i> {{ 'admin.formateurs.tabs.list' | translate }}
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'registered'" (click)="activeTab = 'registered'">
+          <i class="fas fa-user-clock"></i> {{ 'admin.formateurs.tabs.registered' | translate }}
+          <span class="unread-badge" *ngIf="registeredFormateurs.length > 0">
+            {{ registeredFormateurs.length }}
+          </span>
+        </button>
+      </div>
+
+      <!-- ══ TAB: Classic Formateurs ══ -->
+      <div *ngIf="activeTab === 'list'">
+        <!-- Stats -->
+        <section class="stats-overview">
+          <div class="stat-card stat-primary">
+            <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div class="stat-details">
+              <h3 class="stat-value">{{formateurs.length}}</h3>
+              <p class="stat-label">{{ 'admin.formateurs.stats.total' | translate }}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formateurs table -->
+        <section class="table-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-list"></i> {{ 'admin.formateurs.list' | translate }}</h2>
+          </div>
+
+          <div class="table-container" *ngIf="formateurs.length > 0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                      <th>{{ 'admin.formateurs.table.trainer' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.speciality' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.direction' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.company' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="table-row" *ngFor="let f of formateurs">
+                  <td>
+                    <div class="formateur-info">
+                      <div class="formateur-avatar"><i class="fas fa-user-tie"></i></div>
+                      <div class="formateur-details">
+                        <span class="formateur-name">{{f.nom_prenom}}</span>
+                        <span class="formateur-id">#FOR{{f.id}}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="specialite-badge"><i class="fas fa-graduation-cap"></i> {{f.specialite}}</span></td>
+                  <td>{{f.direction || 'N/A'}}</td>
+                  <td>{{f.entreprise || 'N/A'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" *ngIf="formateurs.length === 0 && !loading">
+            <div class="empty-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <h3>{{ 'admin.formateurs.labels.noFormateurs' | translate }}</h3>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══ TAB: Registered Formateurs ══ -->
+      <div *ngIf="activeTab === 'registered'">
+        <section class="table-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-user-clock"></i> {{ 'admin.formateurs.addNew' | translate }}</h2>
+          </div>
+
+          <div class="loading-state" *ngIf="registeredLoading">
+            <i class="fas fa-spinner fa-spin"></i> {{ 'common.loading' | translate }}
+          </div>
+
+          <div class="table-container" *ngIf="!registeredLoading && registeredFormateurs.length > 0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>{{ 'admin.formateurs.table.name' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.email' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.phone' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.cv' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.status' | translate }}</th>
+                  <th>{{ 'admin.formateurs.table.actions' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="table-row" *ngFor="let f of registeredFormateurs">
+                  <td>
+                    <div class="formateur-info">
+                      <div class="formateur-avatar">
+                        <img *ngIf="f.image; else fallbackFormateurImg" [src]="f.image" [alt]="f.nom_complet" />
+                        <ng-template #fallbackFormateurImg><i class="fas fa-user-tie"></i></ng-template>
+                      </div>
+                      <span class="formateur-name">{{f.nom_complet}}</span>
+                    </div>
+                  </td>
+                  <td>{{f.email}}</td>
+                  <td>{{f.telephone || '—'}}</td>
+                  <td>
+                    <a *ngIf="f.cv" [href]="f.cv" target="_blank" class="cv-link">
+                      <i class="fas fa-file-pdf"></i> {{ 'admin.formateurs.labels.viewCv' | translate }}
+                    </a>
+                    <span *ngIf="!f.cv" class="no-cv">{{ 'admin.formateurs.labels.noCv' | translate }}</span>
+                  </td>
+                  <td>
+                    <span class="status-badge" [class]="getStatutClass(f.statut)">
+                      {{getStatutLabel(f.statut)}}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-validate" title="Valider"
+                              *ngIf="f.statut !== 'validated'"
+                              (click)="validate(f, 'validated')">
+                        <i class="fas fa-check"></i>
+                      </button>
+                      <button class="btn-action btn-reject" title="Rejeter"
+                              *ngIf="f.statut !== 'rejected'"
+                              (click)="validate(f, 'rejected')">
+                        <i class="fas fa-times"></i>
+                      </button>
+                      <button class="btn-action btn-edit" title="Modifier" (click)="openEditRegisteredFormateur(f)">
+                        <i class="fas fa-pen"></i>
+                      </button>
+                      <button class="btn-action btn-chat" title="Messagerie" (click)="openChat(f)">
+                        <i class="fas fa-comment"></i>
+                        <span class="msg-badge" *ngIf="unreadCounts[f.id]">{{unreadCounts[f.id]}}</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" *ngIf="!registeredLoading && registeredFormateurs.length === 0">
+            <div class="empty-icon"><i class="fas fa-user-clock"></i></div>
+            <h3>Aucune inscription en attente</h3>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ── Chat overlay ── -->
+<div class="chat-overlay" *ngIf="selectedFormateur" (click)="closeChat()">
+  <div class="chat-panel" (click)="$event.stopPropagation()">
+    <div class="chat-header">
+      <div>
+        <strong>{{ selectedFormateur.nom_complet }}</strong>
+        <small>{{ selectedFormateur.email }}</small>
+      </div>
+      <button class="chat-close" (click)="closeChat()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="chat-messages">
+      <div class="messages-loading" *ngIf="messagesLoading">
+        <i class="fas fa-spinner fa-spin"></i>
+      </div>
+      <div class="messages-empty" *ngIf="!messagesLoading && messages.length === 0">
+        Aucun message
+      </div>
+      <div *ngFor="let msg of messages"
+           class="message-bubble"
+           [class.mine]="msg.sender === 'admin'"
+           [class.theirs]="msg.sender === 'formateur'">
+        <div class="bubble-content">{{msg.content}}</div>
+        <div class="bubble-meta">
+          <span>{{ msg.sender === 'admin' ? 'Vous' : selectedFormateur.nom_complet }}</span>
+          <span>{{ msg.created_at | date:'dd/MM HH:mm' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" [(ngModel)]="newMessage" placeholder="Répondre..." (keyup.enter)="sendMessage()" />
+      <button (click)="sendMessage()" [disabled]="!newMessage.trim() || isSending">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Registered formateur edit overlay ══ -->
+<div class="overlay" *ngIf="editingRegisteredFormateur" (click)="closeEditRegisteredFormateur()">
+  <div class="edit-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeEditRegisteredFormateur()"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user-edit"></i> Modifier le profil formateur</h2>
+
+    <label class="avatar-upload-label">
+      <div class="avatar-preview-large">
+        <img *ngIf="registeredEditImagePreview" [src]="registeredEditImagePreview" alt="preview" />
+        <i *ngIf="!registeredEditImagePreview" class="fas fa-camera"></i>
+      </div>
+      <span class="avatar-upload-hint">Changer la photo</span>
+      <input type="file" accept="image/*" (change)="onRegisteredEditImageChange($event)" hidden />
+    </label>
+
+    <div class="edit-form">
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" [(ngModel)]="registeredEditForm.nom_complet" placeholder="Nom complet" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="registeredEditForm.email" placeholder="Email" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="registeredEditForm.telephone" placeholder="Téléphone" />
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <button class="btn-cancel" (click)="closeEditRegisteredFormateur()">Annuler</button>
+      <button class="btn-save" (click)="saveRegisteredFormateurEdit()" [disabled]="registeredSaving">
+        <i class="fas fa-spinner fa-spin" *ngIf="registeredSaving"></i>
+        <i class="fas fa-check" *ngIf="!registeredSaving"></i>
+        {{ registeredSaving ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </div>
+</div>

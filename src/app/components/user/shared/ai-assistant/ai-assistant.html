@@ -1,0 +1,78 @@
+<div class="ai-assistant-root">
+  <button class="ai-fab" (click)="toggle()" [attr.aria-expanded]="isOpen">
+    <i class="fas fa-robot"></i>
+    <span>AI</span>
+  </button>
+
+  <div class="ai-panel" *ngIf="isOpen">
+    <div class="ai-header">
+      <div>
+        <h4>Assistant Formation IA</h4>
+        <small>Gemini + Matching profil</small>
+      </div>
+      <button class="close-btn" (click)="toggle()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="ai-messages">
+      <div class="msg" *ngFor="let message of messages" [class.user]="message.role === 'user'">
+        <div class="bubble">
+          <p>{{ message.text }}</p>
+
+          <div class="recommend-list" *ngIf="message.recommendations?.length">
+            <article class="rec-item" *ngFor="let rec of message.recommendations">
+              <header>
+                <strong>{{ rec.theme }}</strong>
+                <span class="score">{{ rec.score }}/100</span>
+              </header>
+              <p class="meta">{{ rec.num_act }} • {{ rec.date_deb | date:'dd/MM/yyyy' }} → {{ rec.date_fin | date:'dd/MM/yyyy' }}</p>
+              <p class="meta" *ngIf="getFormateurs(rec)">Formateur(s): {{ getFormateurs(rec) }}</p>
+              <p class="reason">{{ rec.reason }}</p>
+            </article>
+          </div>
+
+          <article class="formation-details" *ngIf="message.selectedFormationDetails as details">
+            <h5>Détails de la formation choisie</h5>
+            <p class="meta"><strong>Thème:</strong> {{ details.theme || '-' }}</p>
+            <p class="meta"><strong>Code:</strong> {{ details.num_act || '-' }}</p>
+            <p class="meta"><strong>Dates:</strong> {{ details.date_deb | date:'dd/MM/yyyy' }} → {{ details.date_fin | date:'dd/MM/yyyy' }}</p>
+            <p class="meta" *ngIf="details.duration_days !== null && details.duration_days !== undefined">
+              <strong>Durée:</strong> {{ details.duration_days }} jour(s)
+            </p>
+            <p class="meta"><strong>Salle:</strong> {{ details.num_salle || '-' }}</p>
+            <p class="meta"><strong>Statut:</strong> {{ details.statut || '-' }}</p>
+            <p class="meta" *ngIf="details.formateurs?.length"><strong>Formateur(s):</strong> {{ details.formateurs.join(', ') }}</p>
+            <p class="meta"><strong>Score IA:</strong> {{ details.score }}/100</p>
+            <p class="reason" *ngIf="details.reason">{{ details.reason }}</p>
+
+            <div class="module-list" *ngIf="details.modules?.length">
+              <p class="module-title">Modules</p>
+              <div class="module-item" *ngFor="let module of details.modules">
+                <p class="meta"><strong>#{{ module.ordre || '-' }} {{ module.titre }}</strong></p>
+                <p class="meta" *ngIf="module.description">{{ module.description }}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="msg" *ngIf="isLoading">
+        <div class="bubble loading">
+          <i class="fas fa-spinner fa-spin"></i>
+          <span>Analyse en cours...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-input">
+      <input
+        type="text"
+        [value]="inputText" (input)="inputText = $any($event.target).value"
+        placeholder="Ex: Quelle formation est idéale pour moi ?"
+        (keydown)="onEnter($event)"
+      />
+      <button (click)="send()" [disabled]="isLoading || !inputText.trim()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,268 @@
+{
+  "common": {
+    "welcome": "مرحبا",
+    "logout": "تسجيل الخروج",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "search": "بحث",
+    "filter": "تصفية",
+    "image": "صورة",
+    "navigation": "التنقل",
+    "back": "رجوع",
+    "submit": "تسجيل",
+    "settings": "الإعدادات",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "confirm": "تأكيد",
+    "select": "اختر",
+    "room": "القاعة"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "email": "البريد الإلكتروني",
+    "loginButton": "دخول",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "إنشاء حساب",
+    "forgotPassword": "نسيت كلمة المرور؟"
+  },
+  "header": {
+    "title": "المركز الوطني للإعلامية",
+    "subtitle": "وحدة التكوين و الرسكلة",
+    "training": "منصة التكوين"
+  },
+  "admin": {
+    "brandName": "CNI Admin",
+    "dashboard": {
+      "title": "لوحة تحكم الإدارة",
+      "subtitle": "نظرة عامة على المنصة",
+      "overview": "نظرة عامة",
+      "stats": "الإحصائيات",
+      "activeFormations": "الدورات النشطة",
+      "trainers": "المكونون",
+      "participants": "المشاركون",
+      "certificates": "الشهادات الممنوحة",
+      "trendMonth": "+8% هذا الشهر",
+      "manageLink": "عرض",
+      "quickActionsTitle": "إجراءات سريعة",
+      "viewFormations": "عرض الدورات",
+      "consultFormations": "عرض جميع الدورات",
+      "viewFormateurs": "عرض المكونين",
+      "consultFormateurs": "عرض الملفات الشخصية واعتماد التسجيلات",
+      "manageEnrollments": "إدارة التسجيلات",
+      "validateRequests": "اعتماد الطلبات المعلقة",
+      "studentList": "قائمة الطلاب",
+      "viewStudents": "عرض حسابات الطلاب"
+    },
+    "stats": {
+      "totalFormations": "مجموع الدورات",
+      "inProgress": "قيد التنفيذ",
+      "upcoming": "قادمة",
+      "completed": "مكتملة"
+    },
+    "profile": {
+      "admin": "مسؤول",
+      "superAdmin": "المسؤول الرئيسي"
+    },
+    "table": {
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "statusActive": "قيد التنفيذ",
+      "export": "تصدير",
+      "view": "عرض التفاصيل",
+      "noFormations": "لا توجد دورات",
+      "addFirst": "ابدأ بإضافة دورتك الأولى"
+    },
+    "cycles": {
+      "title": "إضافة دورة تكوينية",
+      "list": "قائمة الدورات التكوينية",
+      "addNew": "إضافة دورة جديدة",
+      "numAct": "رقم العملية",
+      "theme": "الدورة التكوينية",
+      "dateDebut": "تاريخ البداية",
+      "dateFin": "تاريخ النهاية",
+      "formateur1": "مكون عدد 1",
+      "formateur2": "مكون عدد 2",
+      "formateur3": "مكون عدد 3",
+      "salle": "رقم القاعة",
+      "selectFormateur": "إضافة مكون",
+      "subtitle": "حدد دورة لرؤية الوحدات والموارد والمشاركين",
+      "detailsTitle": "تفاصيل الدورة",
+      "modules": "الوحدات",
+      "participants": "المشاركون",
+      "resources": "الموارد",
+      "completedModules": "الوحدات المكتملة",
+      "modulesResources": "الوحدات والموارد",
+      "noModules": "لا توجد وحدة",
+      "noParticipantData": "لا توجد بيانات للمشاركين/الوحدات بعد",
+      "created": "تم إنشاء الدورة بنجاح",
+      "updated": "تم تحديث الدورة بنجاح",
+      "deleted": "تم حذف الدورة بنجاح",
+      "confirmDelete": "هل أنت متأكد من حذف هذه الدورة؟"
+    },
+    "formateurs": {
+      "title": "المكونون",
+      "subtitle": "عرض الملفات الشخصية واعتماد تسجيلات المكونين",
+      "tabs": {
+        "list": "قائمة المكونين",
+        "registered": "التسجيلات التي يجب اعتمادها"
+      },
+      "stats": {
+        "total": "إجمالي المكونين"
+      },
+      "table": {
+        "trainer": "المكون",
+        "speciality": "الاختصاص",
+        "direction": "الإدارة",
+        "company": "المؤسسة",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "cv": "السيرة الذاتية",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "labels": {
+        "noFormateurs": "لا يوجد مكونون",
+        "viewCv": "عرض السيرة",
+        "noCv": "لا توجد سيرة"
+      },
+      "list": "قائمة المكونين",
+      "addNew": "إضافة مكون جديد",
+      "nomPrenom": "الاسم و اللقب",
+      "specialite": "الاختصاص",
+      "direction": "الإدارة",
+      "entreprise": "المؤسسة",
+      "created": "تم إنشاء المكون بنجاح",
+      "updated": "تم تحديث المكون بنجاح",
+      "deleted": "تم حذف المكون بنجاح",
+      "confirmDelete": "هل أنت متأكد من حذف هذا المكون؟"
+    },
+    "participants": {
+      "title": "المشاركون",
+      "subtitle": "إدارة المشاركين في الدورات التدريبية",
+      "stats": {
+        "total": "إجمالي المشاركين",
+        "active": "نشطون",
+        "certified": "حاصلون على الشهادة",
+        "pending": "قيد الانتظار"
+      },
+      "form": {
+        "title": "إضافة مشارك جديد",
+        "name": "الاسم و اللقب *",
+        "cin": "رقم بطاقة التعريف *",
+        "placeholderName": "الاسم الكامل",
+        "placeholderCin": "رقم بطاقة التعريف"
+      },
+      "list": "قائمة المشاركين",
+      "addNew": "إضافة مشارك جديد",
+      "nomPrenom": "الاسم و اللقب",
+      "cin": "رقم بطاقة التعريف",
+      "entreprise": "المؤسسة",
+      "telFix": "الهاتف الثابت",
+      "email": "البريد الإلكتروني",
+      "created": "تم إنشاء المشارك بنجاح",
+      "updated": "تم تحديث المشارك بنجاح",
+      "deleted": "تم حذف المشارك بنجاح",
+      "confirmDelete": "هل أنت متأكد من حذف هذا المشارك؟"
+    },
+    "students": {
+      "title": "قائمة الطلاب",
+      "subtitle": "عرض حسابات الطلاب المسجلة",
+      "stats": {
+        "total": "الطلاب"
+      },
+      "labels": {
+        "photo": "صورة",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "formations": "الدورات",
+        "enrolled": "مسجل في",
+        "actions": "الإجراءات",
+        "noStudents": "لا يوجد طلاب"
+      },
+      "detail": {
+        "registrations": "الدورات",
+        "enrolledOn": "مسجل في"
+      },
+      "edit": {
+        "title": "تعديل الطالب",
+        "avatarHint": "تغيير الصورة"
+      }
+    },
+    "menu": {
+      "dashboard": "الرئيسية",
+      "cycles": "الدورات التكوينية",
+      "formateurs": "المكونون",
+      "participants": "المشاركون",
+      "students": "الطلاب",
+      "settings": "الإعدادات"
+    }
+  },
+  "user": {
+    "dashboard": {
+      "title": "لوحة القيادة",
+      "mySpace": "مساحتي",
+      "welcome": "مرحبا بك",
+      "enrolled": "دورات مسجلة",
+      "inProgress": "قيد التنفيذ",
+      "completed": "مكتملة",
+      "available": "دورات متاحة"
+    },
+    "formations": {
+      "title": "الدورات التكوينية",
+      "allFormations": "جميع الدورات",
+      "search": "البحث عن دورة...",
+      "category": "الفئة",
+      "level": "المستوى",
+      "duration": "المدة",
+      "enroll": "التسجيل",
+      "enrolled": "مسجل",
+      "beginner": "مبتدئ",
+      "intermediate": "متوسط",
+      "advanced": "متقدم",
+      "instructor": "المكون",
+      "students": "طلاب",
+      "lessons": "دروس",
+      "rating": "التقييم"
+    },
+    "inscriptions": {
+      "title": "تسجيلاتي",
+      "subtitle": "تتبع تقدمك وإدارة دوراتك",
+      "enCours": "قيد التنفيذ",
+      "terminees": "مكتملة",
+      "certificats": "الشهادات",
+      "progress": "التقدم",
+      "continue": "متابعة",
+      "download": "تحميل",
+      "share": "مشاركة",
+      "hours": "ساعات"
+    },
+    "menu": {
+      "home": "الرئيسية",
+      "formations": "الدورات",
+      "inscriptions": "تسجيلاتي",
+      "profile": "الملف الشخصي"
+    }
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "email": "البريد الإلكتروني غير صالح",
+    "minLength": "الحد الأدنى للطول هو {length} أحرف",
+    "maxLength": "الحد الأقصى للطول هو {length} حرفا"
+  },
+  "errors": {
+    "loadingData": "خطأ في تحميل البيانات",
+    "savingData": "خطأ في حفظ البيانات",
+    "deletingData": "خطأ في حذف البيانات",
+    "networkError": "خطأ في الاتصال بالشبكة",
+    "unauthorized": "غير مصرح",
+    "notFound": "غير موجود"
+  }
+}

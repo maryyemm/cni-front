@@ -1,0 +1,204 @@
+<div class="user-layout">
+  <app-user-sidebar></app-user-sidebar>
+
+  <main class="user-main">
+    <header class="user-topbar">
+      <div class="topbar-left">
+        <h1>📋 Mes Inscriptions</h1>
+        <p class="page-subtitle">Suivez votre progression et consultez les ressources des modules</p>
+      </div>
+    </header>
+
+    <div class="user-content">
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <section class="progress-overview" *ngIf="!loading">
+        <div class="progress-card">
+          <div class="icon"><i class="fas fa-book-reader"></i></div>
+          <h3>{{ inProgressCount }}</h3>
+          <p>En Cours</p>
+        </div>
+        <div class="progress-card">
+          <div class="icon"><i class="fas fa-check-circle"></i></div>
+          <h3>{{ completedCount }}</h3>
+          <p>Terminées</p>
+        </div>
+        <div class="progress-card">
+          <div class="icon"><i class="fas fa-certificate"></i></div>
+          <h3>{{ certificatesCount }}</h3>
+          <p>Certificats</p>
+        </div>
+        <div class="progress-card">
+          <div class="icon"><i class="fas fa-clock"></i></div>
+          <h3>{{ totalHours }}h</h3>
+          <p>Heures Totales</p>
+        </div>
+      </section>
+
+      <div class="tabs-navigation">
+        <button class="tab-btn" [class.active]="currentTab === 'en-cours'" (click)="switchTab('en-cours')">
+          <i class="fas fa-play-circle"></i> En Cours
+        </button>
+        <button class="tab-btn" [class.active]="currentTab === 'terminees'" (click)="switchTab('terminees')">
+          <i class="fas fa-check-circle"></i> Terminées
+        </button>
+        <button class="tab-btn" [class.active]="currentTab === 'certificats'" (click)="switchTab('certificats')">
+          <i class="fas fa-certificate"></i> Certificats
+        </button>
+      </div>
+
+      <div class="loading-state" *ngIf="loading">
+        <i class="fas fa-spinner fa-spin"></i> Chargement de vos inscriptions...
+      </div>
+
+      <!-- Empty state pour en-cours et terminees -->
+      <div class="empty-state" *ngIf="!loading && filteredCycles.length === 0 && currentTab !== 'certificats'">
+        <i class="fas fa-folder-open"></i>
+        <h3>Aucune formation dans cet onglet</h3>
+      </div>
+
+      <!-- En cours + Terminées -->
+      <div class="enrollments-grid" *ngIf="!loading && filteredCycles.length > 0 && currentTab !== 'certificats'">
+        <article class="enrollment-card" *ngFor="let cycle of filteredCycles">
+          <div class="enrollment-header">
+            <div class="enrollment-info">
+              <div class="title-row">
+                <h3>{{ cycle.theme }}</h3>
+                <span class="cycle-status" [class.done]="cycle.status === 'terminee'">
+                  <i class="fas" [class.fa-check-circle]="cycle.status === 'terminee'" [class.fa-play-circle]="cycle.status !== 'terminee'"></i>
+                  {{ getStatusLabel(cycle) }}
+                </span>
+              </div>
+              <div class="enrollment-meta">
+                <span class="meta-item"><i class="fas fa-hashtag"></i> {{ cycle.num_act }}</span>
+                <span class="meta-item"><i class="fas fa-calendar-alt"></i> {{ cycle.date_deb | date:'dd/MM/yyyy' }} - {{ cycle.date_fin | date:'dd/MM/yyyy' }}</span>
+                <span class="meta-item"><i class="fas fa-hourglass-half"></i> {{ getDurationDays(cycle) }} jour(s)</span>
+                <span class="meta-item"><i class="fas fa-folder-open"></i> {{ getResourceCount(cycle) }} ressource(s)</span>
+              </div>
+              <div class="header-progress">
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" [style.width.%]="cycle.progress_percent"></div>
+                </div>
+                <span>{{ cycle.progress_percent }}% complété</span>
+              </div>
+            </div>
+
+            <div class="circular-progress">
+              <svg width="120" height="120">
+                <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+                <circle
+                  class="circle-progress"
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  [attr.stroke-dasharray]="progressCircumference"
+                  [attr.stroke-dashoffset]="getProgressOffset(cycle.progress_percent)">
+                </circle>
+              </svg>
+              <div class="progress-text">
+                <span class="percentage">{{ cycle.progress_percent }}%</span>
+                <span class="label">Complété</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="stat-item">
+              <div class="stat-label">Modules complétés</div>
+              <div class="stat-value">{{ cycle.modules_completed }}/{{ cycle.modules_total }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Modules restants</div>
+              <div class="stat-value">{{ getModulesRemaining(cycle) }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Note moyenne</div>
+              <div class="stat-value">{{ cycle.note_moyenne !== null && cycle.note_moyenne !== undefined ? (cycle.note_moyenne + '%') : '—' }}</div>
+            </div>
+          </div>
+
+          <section class="modules-section">
+            <h4><i class="fas fa-list-ul"></i> Modules</h4>
+            <div class="modules-list">
+              <div class="module-item" *ngFor="let module of cycle.modules" [class.completed]="module.is_terminee">
+                <div class="module-checkbox">
+                  <i class="fas" [class.fa-check]="module.is_terminee" [class.fa-circle]="!module.is_terminee"></i>
+                </div>
+                <div class="module-main">
+                  <div class="module-title-row">
+                    <span class="module-name">{{ module.ordre }}. {{ module.titre }}</span>
+                    <div class="module-right">
+                      <span class="module-resource-count"><i class="fas fa-paperclip"></i> {{ module.resources.length }}</span>
+                      <span class="module-note" *ngIf="module.note_moyenne !== null && module.note_moyenne !== undefined">
+                        {{ module.note_moyenne }}%
+                      </span>
+                    </div>
+                  </div>
+                  <p class="module-description" *ngIf="module.description">{{ module.description }}</p>
+                  
+                  <div class="module-resources" *ngIf="module.resources.length > 0">
+                    
+                      <a class="resource-link"
+                      *ngFor="let resource of module.resources"
+                     [href]="resource.fichier"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <i class="fas fa-download"></i> {{ resource.titre }}
+                    </a>
+                  </div>
+                  <div class="module-resources-empty" *ngIf="module.resources.length === 0">
+                    Aucune ressource
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <!-- Certificats tab -->
+      <div class="certificates-grid" *ngIf="!loading && currentTab === 'certificats'">
+
+        <div class="empty-state" *ngIf="filteredCycles.length === 0">
+          <i class="fas fa-folder-open"></i>
+          <h3>Aucun certificat disponible</h3>
+          <p>Vos certificats apparaîtront ici une fois envoyés par votre formateur.</p>
+        </div>
+
+        <article class="certificate-card" *ngFor="let cycle of filteredCycles">
+          <div class="cert-header">
+            <div class="cert-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div class="cert-title-group">
+              <div class="cert-label">Certificat professionnel</div>
+              <h3>{{ cycle.certificate?.titre }}</h3>
+              <p class="cert-theme">{{ cycle.theme }}</p>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <p class="cert-desc" *ngIf="cycle.certificate?.description">{{ cycle.certificate?.description }}</p>
+            <div class="cert-meta">
+              <span><i class="fas fa-calendar-check"></i> Délivré le {{ cycle.certificate?.issued_at | date:'dd/MM/yyyy' }}</span>
+              <span *ngIf="cycle.certificate?.formateur_name"><i class="fas fa-user-tie"></i> {{ cycle.certificate?.formateur_name }}</span>
+            </div>
+          </div>
+
+          <div class="cert-actions" *ngIf="cycle.certificate">
+            <button class="btn-view" type="button" (click)="viewCertificate(cycle.certificate!)">
+              <i class="fas fa-eye"></i> Voir le PDF
+            </button>
+            <button class="btn-download" type="button" (click)="downloadCertificate(cycle.certificate!)">
+              <i class="fas fa-download"></i> Télécharger
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+</div>

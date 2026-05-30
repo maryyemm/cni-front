@@ -1,0 +1,179 @@
+<div class="formateur-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chalkboard-teacher"></i></div>
+        <span class="brand-name">CNI Learning</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">Navigation</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/formateur/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+              <i class="fas fa-house nav-icon"></i>
+              <span>Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/formations" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>Mes Formations</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>Participants</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/support-cours" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-file-alt nav-icon"></i>
+              <span>Support de cours</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/profile" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user nav-icon"></i>
+              <span>Mon Profil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card" *ngIf="authService.currentUser$ | async as user">
+        <div class="user-avatar">
+          <img *ngIf="user.image; else avatarFallback" [src]="user.image" [alt]="user.nom_complet" />
+          <ng-template #avatarFallback>
+            <span>{{ user.nom_complet?.charAt(0)?.toUpperCase() }}</span>
+          </ng-template>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ user.nom_complet }}</span>
+          <span class="user-role">Formateur</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="formateur-main">
+    <header class="formateur-header">
+      <div>
+        <h1>Support de cours</h1>
+        <p>Gérez vos documents pédagogiques par formation</p>
+      </div>
+      <button class="btn-create" (click)="showUpload = !showUpload">
+        <i class="fas fa-plus"></i> Ajouter un document
+      </button>
+    </header>
+
+    <!-- Flash messages -->
+    <div class="flash-success" *ngIf="successMessage">
+      <i class="fas fa-check-circle"></i> {{ successMessage }}
+    </div>
+
+    <!-- Upload form -->
+    <section class="upload-card" *ngIf="showUpload">
+      <h2><i class="fas fa-upload"></i> Nouveau document</h2>
+
+      <div class="flash-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <div class="upload-grid">
+        <div class="form-group">
+          <label>Formation *</label>
+          <select [(ngModel)]="selectedCycleId">
+            <option [ngValue]="null">— Sélectionner une formation —</option>
+            <option *ngFor="let c of cycles" [ngValue]="c.id">
+              [{{ c.num_act }}] {{ c.theme }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Titre du document *</label>
+          <input type="text" [(ngModel)]="titre" placeholder="ex: Cours chapitre 1" />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Fichier *</label>
+          <div class="file-drop-area">
+            <label class="file-pick-btn" for="fileInput">
+              <i class="fas fa-paperclip"></i>
+              {{ fileName || 'Choisir un fichier (PDF, Word, PPT, Excel, ZIP)' }}
+            </label>
+            <input id="fileInput" type="file"
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip"
+              (change)="onFileChange($event)" hidden />
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-actions">
+        <button class="btn-cancel" (click)="showUpload = false; resetForm()">Annuler</button>
+        <button class="btn-submit" (click)="upload()" [disabled]="isUploading">
+          <i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i>
+          {{ isUploading ? 'Envoi...' : 'Téléverser' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="loading" *ngIf="isLoading">
+      <i class="fas fa-spinner fa-spin"></i> Chargement...
+    </div>
+
+    <!-- Empty -->
+    <div class="empty-state" *ngIf="!isLoading && docs.length === 0">
+      <i class="fas fa-file-alt"></i>
+      <p>Aucun document pour le moment. Ajoutez votre premier support de cours.</p>
+    </div>
+
+    <!-- Documents grouped by formation -->
+    <div class="formation-group" *ngFor="let group of groupedByCycle">
+      <div class="group-header">
+        <span class="group-badge">{{ group.numAct }}</span>
+        <h3>{{ group.theme }}</h3>
+        <span class="doc-count">{{ group.docs.length }} document(s)</span>
+      </div>
+
+      <div class="doc-list">
+        <div class="doc-card" *ngFor="let doc of group.docs">
+          <div class="doc-icon">
+            <i class="fas" [class]="getFileIcon(doc.fichier)"></i>
+          </div>
+          <div class="doc-info">
+            <div class="doc-titre">{{ doc.titre }}</div>
+            <div class="doc-date">Ajouté le {{ doc.created_at | date:'dd/MM/yyyy' }}</div>
+          </div>
+          <div class="doc-actions">
+            <a [href]="doc.fichier" target="_blank" class="btn-download" title="Télécharger">
+              <i class="fas fa-download"></i>
+            </a>
+            <button class="btn-delete-doc" (click)="deleteDoc(doc)"
+                    [disabled]="deletingId === doc.id" title="Supprimer">
+              <i class="fas fa-spinner fa-spin" *ngIf="deletingId === doc.id"></i>
+              <i class="fas fa-trash" *ngIf="deletingId !== doc.id"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

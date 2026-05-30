@@ -1,0 +1,136 @@
+<div class="user-layout">
+  <!-- Sidebar -->
+  <app-user-sidebar></app-user-sidebar>
+
+  <!-- Main Content -->
+  <main class="user-main">
+    <header class="user-topbar">
+      <div class="topbar-left">
+        <h1>Catalogue des Formations</h1>
+        <p class="page-subtitle">Découvrez et inscrivez-vous aux formations disponibles</p>
+      </div>
+    </header>
+
+    <div class="user-content">
+
+      <!-- Search & Filter -->
+      <section class="search-section">
+        <div class="search-row">
+          <div class="search-input-group">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Rechercher par thème, numéro, formateur..."
+              [(ngModel)]="searchTerm" (input)="applyFilters()" />
+          </div>
+          <select class="statut-select" [(ngModel)]="selectedStatut" (change)="applyFilters()">
+            <option value="">Tous les statuts</option>
+            <option value="active">En cours</option>
+            <option value="upcoming">À venir</option>
+            <option value="terminee">Terminée</option>
+          </select>
+          <button class="btn-clear" *ngIf="searchTerm || selectedStatut" (click)="clearFilters()">
+            <i class="fas fa-times"></i> Effacer
+          </button>
+        </div>
+      </section>
+
+      <!-- Error -->
+      <div class="alert-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-state" *ngIf="isLoading">
+        <i class="fas fa-spinner fa-spin"></i> Chargement des formations...
+      </div>
+
+      <!-- Results count -->
+      <div class="results-bar" *ngIf="!isLoading">
+        <span>{{ filtered.length }} formation(s) disponible(s)</span>
+      </div>
+
+      <!-- Grid -->
+      <section class="formations-grid" *ngIf="!isLoading">
+
+        <div class="empty-state" *ngIf="filtered.length === 0">
+          <i class="fas fa-search"></i>
+          <h3>Aucune formation trouvée</h3>
+          <p>Modifiez vos critères de recherche</p>
+          <button class="btn-clear-empty" (click)="clearFilters()">Réinitialiser</button>
+        </div>
+
+        <div class="formation-card" *ngFor="let c of filtered">
+
+          <!-- Image -->
+          <div class="card-image">
+            <img *ngIf="c.image" [src]="c.image" [alt]="c.theme" />
+            <div class="card-no-image" *ngIf="!c.image">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <span class="card-statut" [class]="getStatus(c)">{{ getStatusLabel(c) }}</span>
+          </div>
+
+          <!-- Content -->
+          <div class="card-content">
+            <div class="card-top">
+              <span class="num-act-badge">{{ c.num_act }}</span>
+              <span class="salle-info"><i class="fas fa-door-open"></i> Salle {{ c.num_salle }}</span>
+            </div>
+
+            <h3 class="card-title">{{ c.theme }}</h3>
+
+            <!-- Formateur(s) -->
+            <div class="card-instructor" *ngIf="getFormateurs(c)">
+              <i class="fas fa-user-tie"></i>
+              <span>{{ getFormateurs(c) }}</span>
+            </div>
+
+            <!-- Dates -->
+            <div class="card-dates">
+              <div class="date-item">
+                <i class="fas fa-calendar-plus"></i>
+                <span>{{ c.date_deb | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <span class="date-arrow">→</span>
+              <div class="date-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>{{ c.date_fin | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <span class="duration-pill">{{ getDuration(c) }}</span>
+            </div>
+
+            <!-- Action -->
+            <div class="card-footer">
+              <!-- Already enrolled -->
+              <div class="enrolled-state" *ngIf="isEnrolled(c)">
+                <span class="enrolled-badge"><i class="fas fa-check-circle"></i> Inscrit</span>
+                <button class="btn-unenroll"
+                  (click)="unenroll(c)"
+                  [disabled]="enrollingId === c.id">
+                  <i class="fas fa-spinner fa-spin" *ngIf="enrollingId === c.id"></i>
+                  <i class="fas fa-times" *ngIf="enrollingId !== c.id"></i>
+                  Se désinscrire
+                </button>
+              </div>
+
+              <!-- Not enrolled -->
+              <ng-container *ngIf="!isEnrolled(c)">
+                <button class="btn-enroll"
+                  *ngIf="getStatus(c) !== 'terminee'"
+                  (click)="enroll(c)"
+                  [disabled]="enrollingId === c.id">
+                  <i class="fas fa-spinner fa-spin" *ngIf="enrollingId === c.id"></i>
+                  <i class="fas fa-plus-circle" *ngIf="enrollingId !== c.id"></i>
+                  S'inscrire
+                </button>
+                <span class="closed-badge" *ngIf="getStatus(c) === 'terminee'">
+                  <i class="fas fa-lock"></i> Terminée
+                </span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+</div>

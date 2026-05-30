@@ -1,0 +1,140 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Connexion</h1>
+      <p class="subtitle">Accédez à votre compte</p>
+    </div>
+
+    <form (ngSubmit)="login()" class="login-form" novalidate>
+      <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+      <div class="form-group">
+        <label for="username" class="form-label"
+          >Nom d'utilisateur / Email</label
+        >
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          class="form-input"
+          placeholder="Entrez votre nom d'utilisateur"
+          required
+          [disabled]="loading"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          class="form-input"
+          placeholder="Entrez votre mot de passe"
+          required
+          [disabled]="loading"
+        />
+      </div>
+
+      <div class="forgot-password-link">
+        <button
+          type="button"
+          class="btn-forgot-password"
+          (click)="openForgotPasswordModal()"
+        >
+          Vous avez oublié votre mot de passe ?
+        </button>
+      </div>
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="!username || !password || loading"
+      >
+        {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p class="signup-text">
+        Pas de compte ?
+        <a routerLink="/signup" class="signup-link">S'inscrire</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Forgot Password Modal ══ -->
+<div class="overlay" *ngIf="showForgotPasswordModal" (click)="closeForgotPasswordModal()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeForgotPasswordModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2><i class="fas fa-redo-alt"></i> Réinitialiser le mot de passe</h2>
+
+    <div *ngIf="forgotPasswordError" class="alert alert-error">
+      {{ forgotPasswordError }}
+    </div>
+    <div *ngIf="forgotPasswordSuccess" class="alert alert-success">
+      {{ forgotPasswordSuccess }}
+    </div>
+
+    <div class="form-group" *ngIf="!whatsappLink">
+      <label for="forgot-email">Email ou Numéro de téléphone *</label>
+      <input
+        type="text"
+        id="forgot-email"
+        [(ngModel)]="forgotPasswordEmail"
+        placeholder="Entrez votre email ou numéro de téléphone"
+        class="form-input"
+        [disabled]="forgotPasswordLoading"
+      />
+    </div>
+
+    <div *ngIf="resetLink" class="reset-link-box">
+      <label>Lien de réinitialisation</label>
+      <div class="reset-link-content">
+        <a [href]="resetLink" target="_blank">{{ resetLink }}</a>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="closeForgotPasswordModal()"
+      >
+        Annuler
+      </button>
+      <button
+        type="button"
+        class="btn-send"
+        (click)="submitForgotPassword()"
+        *ngIf="!resetLink"
+        [disabled]="forgotPasswordLoading"
+      >
+        <i class="fas fa-spinner fa-spin" *ngIf="forgotPasswordLoading"></i>
+        <i class="fas fa-search" *ngIf="!forgotPasswordLoading"></i>
+        {{ forgotPasswordLoading ? "Recherche..." : "Envoyer le lien" }}
+      </button>
+      <a
+        *ngIf="whatsappLink"
+        [href]="whatsappLink"
+        target="_blank"
+        class="btn-whatsapp"
+      >
+        <i class="fab fa-whatsapp"></i> Envoyer via WhatsApp
+      </a>
+      <a
+        *ngIf="resetLink && !whatsappLink"
+        [href]="resetLink"
+        target="_blank"
+        class="btn-whatsapp"
+      >
+        <i class="fas fa-link"></i> Ouvrir le lien
+      </a>
+    </div>
+  </div>
+</div>

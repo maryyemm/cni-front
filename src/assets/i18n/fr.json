@@ -1,0 +1,268 @@
+{
+  "common": {
+    "welcome": "Bienvenue",
+    "logout": "Déconnexion",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "image": "Image",
+    "navigation": "Navigation",
+    "back": "Retour",
+    "submit": "Soumettre",
+    "settings": "Paramètres",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "confirm": "Confirmer",
+    "select": "Sélectionner",
+    "room": "Salle"
+  },
+  "auth": {
+    "login": "Connexion",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "email": "Email",
+    "loginButton": "Se connecter",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "createAccount": "Créer un compte",
+    "forgotPassword": "Mot de passe oublié ?"
+  },
+  "header": {
+    "title": "Centre National de l'Informatique",
+    "subtitle": "Unité de Formation et de Recyclage",
+    "training": "Plateforme de Formation"
+  },
+  "admin": {
+    "brandName": "CNI Admin",
+    "dashboard": {
+      "title": "Tableau de bord Administrateur",
+      "subtitle": "Vue d'ensemble de la plateforme",
+      "overview": "Aperçu",
+      "stats": "Statistiques",
+      "activeFormations": "Formations Actives",
+      "trainers": "Formateurs",
+      "participants": "Participants",
+      "certificates": "Certificats Délivrés",
+      "trendMonth": "+8% ce mois",
+      "manageLink": "Voir",
+      "quickActionsTitle": "Actions Rapides",
+      "viewFormations": "Voir Formations",
+      "consultFormations": "Consulter toutes les formations",
+      "viewFormateurs": "Voir Formateurs",
+      "consultFormateurs": "Consulter les profils et validations",
+      "manageEnrollments": "Gérer Inscriptions",
+      "validateRequests": "Valider les demandes en attente",
+      "studentList": "Liste Étudiants",
+      "viewStudents": "Voir les comptes étudiants"
+    },
+    "stats": {
+      "totalFormations": "Total Formations",
+      "inProgress": "En Cours",
+      "upcoming": "À Venir",
+      "completed": "Terminées"
+    },
+    "profile": {
+      "admin": "Administrateur",
+      "superAdmin": "Super Admin"
+    },
+    "table": {
+      "status": "Statut",
+      "actions": "Actions",
+      "statusActive": "En cours",
+      "export": "Exporter",
+      "view": "Voir détails",
+      "noFormations": "Aucune formation",
+      "addFirst": "Commencez par ajouter votre première formation"
+    },
+    "cycles": {
+      "title": "Ajouter un Cycle de Formation",
+      "list": "Liste des Cycles",
+      "addNew": "Nouveau Cycle",
+      "numAct": "Numéro d'Opération",
+      "theme": "Cycle de Formation",
+      "dateDebut": "Date de Début",
+      "dateFin": "Date de Fin",
+      "formateur1": "Formateur 1",
+      "formateur2": "Formateur 2",
+      "formateur3": "Formateur 3",
+      "salle": "Numéro de Salle",
+      "selectFormateur": "Ajouter un Formateur",
+      "subtitle": "Sélectionnez une formation pour voir les modules, ressources et participants",
+      "detailsTitle": "Détails de la formation",
+      "modules": "Modules",
+      "participants": "Participants",
+      "resources": "Ressources",
+      "completedModules": "Modules terminés",
+      "modulesResources": "Modules et ressources",
+      "noModules": "Aucun module",
+      "noParticipantData": "Pas encore de données participants/modules",
+      "created": "Cycle créé avec succès",
+      "updated": "Cycle mis à jour avec succès",
+      "deleted": "Cycle supprimé avec succès",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce cycle ?"
+    },
+    "formateurs": {
+      "title": "Formateurs",
+      "subtitle": "Consulter les profils et valider les inscriptions formateur",
+      "tabs": {
+        "list": "Liste formateurs",
+        "registered": "Inscriptions à valider"
+      },
+      "stats": {
+        "total": "Total Formateurs"
+      },
+      "table": {
+        "trainer": "Formateur",
+        "speciality": "Spécialité",
+        "direction": "Direction",
+        "company": "Entreprise",
+        "name": "Nom",
+        "email": "Email",
+        "phone": "Téléphone",
+        "cv": "CV",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "labels": {
+        "noFormateurs": "Aucun formateur",
+        "viewCv": "Voir CV",
+        "noCv": "Pas de CV"
+      },
+      "list": "Liste des Formateurs",
+      "addNew": "Nouveau Formateur",
+      "nomPrenom": "Nom et Prénom",
+      "specialite": "Spécialité",
+      "direction": "Direction",
+      "entreprise": "Entreprise",
+      "created": "Formateur créé avec succès",
+      "updated": "Formateur mis à jour avec succès",
+      "deleted": "Formateur supprimé avec succès",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce formateur ?"
+    },
+    "participants": {
+      "title": "Participants",
+      "subtitle": "Gérer les participants aux formations",
+      "stats": {
+        "total": "Total Participants",
+        "active": "Actifs",
+        "certified": "Certifiés",
+        "pending": "En Attente"
+      },
+      "form": {
+        "title": "Ajouter un Nouveau Participant",
+        "name": "Nom et Prénom *",
+        "cin": "CIN *",
+        "placeholderName": "Nom complet",
+        "placeholderCin": "Numéro CIN"
+      },
+      "list": "Liste des Participants",
+      "addNew": "Nouveau Participant",
+      "nomPrenom": "Nom et Prénom",
+      "cin": "CIN",
+      "entreprise": "Entreprise",
+      "telFix": "Téléphone Fixe",
+      "email": "Email",
+      "created": "Participant créé avec succès",
+      "updated": "Participant mis à jour avec succès",
+      "deleted": "Participant supprimé avec succès",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce participant ?"
+    },
+    "students": {
+      "title": "Liste des Étudiants",
+      "subtitle": "Vue des comptes étudiants inscrits",
+      "stats": {
+        "total": "Étudiants"
+      },
+      "labels": {
+        "photo": "Photo",
+        "name": "Nom",
+        "email": "Email",
+        "phone": "Téléphone",
+        "formations": "Formations",
+        "enrolled": "Inscrit le",
+        "actions": "Actions",
+        "noStudents": "Aucun étudiant"
+      },
+      "detail": {
+        "registrations": "formations",
+        "enrolledOn": "Inscrit le"
+      },
+      "edit": {
+        "title": "Modifier l'étudiant",
+        "avatarHint": "Changer la photo"
+      }
+    },
+    "menu": {
+      "dashboard": "Tableau de bord",
+      "cycles": "Cycles",
+      "formateurs": "Formateurs",
+      "participants": "Participants",
+      "students": "Étudiants",
+      "settings": "Paramètres"
+    }
+  },
+  "user": {
+    "dashboard": {
+      "title": "Tableau de bord",
+      "mySpace": "Mon Espace",
+      "welcome": "Bienvenue",
+      "enrolled": "Formations Inscrites",
+      "inProgress": "En Cours",
+      "completed": "Terminées",
+      "available": "Formations Disponibles"
+    },
+    "formations": {
+      "title": "Formations",
+      "allFormations": "Toutes les Formations",
+      "search": "Rechercher une formation...",
+      "category": "Catégorie",
+      "level": "Niveau",
+      "duration": "Durée",
+      "enroll": "S'inscrire",
+      "enrolled": "Inscrit",
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "instructor": "Formateur",
+      "students": "Étudiants",
+      "lessons": "Leçons",
+      "rating": "Note"
+    },
+    "inscriptions": {
+      "title": "Mes Inscriptions",
+      "subtitle": "Suivez votre progression et gérez vos formations",
+      "enCours": "En Cours",
+      "terminees": "Terminées",
+      "certificats": "Certificats",
+      "progress": "Progression",
+      "continue": "Continuer",
+      "download": "Télécharger",
+      "share": "Partager",
+      "hours": "Heures"
+    },
+    "menu": {
+      "home": "Accueil",
+      "formations": "Formations",
+      "inscriptions": "Mes Inscriptions",
+      "profile": "Profil"
+    }
+  },
+  "validation": {
+    "required": "Ce champ est requis",
+    "email": "Email invalide",
+    "minLength": "Longueur minimale de {length} caractères",
+    "maxLength": "Longueur maximale de {length} caractères"
+  },
+  "errors": {
+    "loadingData": "Erreur lors du chargement des données",
+    "savingData": "Erreur lors de l'enregistrement",
+    "deletingData": "Erreur lors de la suppression",
+    "networkError": "Erreur de connexion réseau",
+    "unauthorized": "Non autorisé",
+    "notFound": "Non trouvé"
+  }
+}

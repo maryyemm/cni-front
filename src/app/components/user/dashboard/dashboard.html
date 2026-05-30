@@ -1,0 +1,189 @@
+<div class="user-layout">
+  <app-user-sidebar></app-user-sidebar>
+
+  <main class="user-main">
+    <header class="user-topbar">
+      <div class="topbar-left">
+        <h1>Tableau de Bord</h1>
+        <p class="page-subtitle">Bienvenue dans votre espace d'apprentissage</p>
+      </div>
+      <div class="topbar-right">
+        <app-notification-bell></app-notification-bell>
+      </div>
+    </header>
+
+    <div class="user-content">
+      <!-- Loading -->
+      <div class="loading-state" *ngIf="loading">
+        <i class="fas fa-spinner fa-spin fa-2x"></i>
+        <p>Chargement des données...</p>
+      </div>
+
+      <ng-container *ngIf="!loading">
+        <div class="flash-message flash-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+          <div class="banner-content">
+            <div class="banner-text">
+              <h2>👋 Bon retour !</h2>
+              <p *ngIf="inProgressCount > 0">
+                Vous avez <strong>{{ inProgressCount }} formation{{ inProgressCount !== 1 ? 's' : '' }} en cours</strong>
+                et <strong>{{ notEnrolledCycles.length }} formation{{ notEnrolledCycles.length !== 1 ? 's' : '' }} disponible{{ notEnrolledCycles.length !== 1 ? 's' : '' }}</strong>
+              </p>
+              <p *ngIf="inProgressCount === 0">
+                Commencez votre parcours d'apprentissage dès aujourd'hui !
+              </p>
+              <a routerLink="/user/formations" class="btn-explore">
+                <i class="fas fa-rocket"></i>
+                Explorer les Formations
+              </a>
+            </div>
+            <div class="banner-illustration">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats">
+          <div class="stat-box stat-primary">
+            <div class="stat-icon"><i class="fas fa-book-reader"></i></div>
+            <div class="stat-info">
+              <h3>{{ inProgressCount }}</h3>
+              <p>Formations en cours</p>
+            </div>
+            <div class="stat-progress">
+              <div class="progress-bar" [style.width.%]="inProgressProgressWidth"></div>
+            </div>
+          </div>
+
+          <div class="stat-box stat-success">
+            <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+            <div class="stat-info">
+              <h3>{{ completedCount }}</h3>
+              <p>Formations terminées</p>
+            </div>
+            <div class="stat-progress">
+              <div class="progress-bar" [style.width.%]="completedProgressWidth"></div>
+            </div>
+          </div>
+
+          <div class="stat-box stat-warning">
+            <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="stat-info">
+              <h3>{{ enrolledCount }}</h3>
+              <p>Total inscriptions</p>
+            </div>
+            <div class="stat-progress">
+              <div class="progress-bar" [style.width.%]="enrolledProgressWidth"></div>
+            </div>
+          </div>
+
+          <div class="stat-box stat-info">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-info">
+              <h3>{{ overallAverage !== null ? overallAverage : 0 }}</h3>
+              <p>Moyenne générale</p>
+            </div>
+            <div class="stat-progress">
+              <div class="progress-bar" [style.width.%]="overallAverage !== null ? 100 : 0"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid">
+          <!-- Formations en cours -->
+          <section class="courses-section">
+            <div class="section-header">
+              <h2><i class="fas fa-book"></i> Mes Formations en Cours</h2>
+              <a routerLink="/user/inscriptions" class="link-see-all">Voir tout →</a>
+            </div>
+
+            <div class="course-cards" *ngIf="inProgressCycles.length > 0; else noCourses">
+              <div class="course-card" *ngFor="let cycle of inProgressCycles.slice(0, 3)">
+                <div class="course-header">
+                  <span class="course-category">{{ cycle.num_act }}</span>
+                  <div class="course-progress-circle">{{ cycle.progress_percent }}%</div>
+                </div>
+                <h3>{{ cycle.theme }}</h3>
+                <p class="course-instructor">
+                  <i class="fas fa-user-tie"></i> {{ getFormateurNames(cycle) }}
+                </p>
+                <div class="course-meta">
+                  <span><i class="fas fa-cubes"></i> {{ cycle.modules_total }} module{{ cycle.modules_total !== 1 ? 's' : '' }}</span>
+                  <span><i class="fas fa-check-circle"></i> {{ cycle.modules_completed }} terminé{{ cycle.modules_completed !== 1 ? 's' : '' }}</span>
+                </div>
+                <div class="course-progressbar">
+                  <div class="progress-fill" [style.width.%]="cycle.progress_percent"></div>
+                </div>
+                <a routerLink="/user/inscriptions" class="btn-continue">
+                  <i class="fas fa-play-circle"></i>
+                  Continuer
+                </a>
+              </div>
+            </div>
+
+            <ng-template #noCourses>
+              <div class="empty-state">
+                <i class="fas fa-book-open"></i>
+                <p>Pas de données</p>
+                <a routerLink="/user/formations" class="btn-explore-sm">Explorer les formations</a>
+              </div>
+            </ng-template>
+          </section>
+
+          <!-- Inscriptions récentes -->
+          <section class="activity-section">
+            <h2><i class="fas fa-history"></i> Inscriptions Récentes</h2>
+
+            <div class="activity-timeline" *ngIf="recentCycles.length > 0; else noActivity">
+              <div class="activity-item" *ngFor="let cycle of recentCycles">
+                <div class="activity-dot dot-primary"></div>
+                <div class="activity-content">
+                  <h4>Inscrit à une formation</h4>
+                  <p>{{ cycle.theme }}</p>
+                  <span class="activity-time">
+                    {{ cycle.date_deb | date:'dd/MM/yyyy' }} – {{ cycle.date_fin | date:'dd/MM/yyyy' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <ng-template #noActivity>
+              <div class="empty-state">
+                <i class="fas fa-history"></i>
+                <p>Pas de données</p>
+              </div>
+            </ng-template>
+          </section>
+        </div>
+
+        <!-- Formations disponibles (non inscrit) -->
+        <section class="recommended-section">
+          <h2><i class="fas fa-lightbulb"></i> Formations Disponibles</h2>
+
+          <div class="recommended-grid" *ngIf="notEnrolledCycles.length > 0; else noRecommended">
+            <div class="mini-course-card" *ngFor="let cycle of notEnrolledCycles.slice(0, 4)">
+              <div class="mini-course-icon">
+                <img *ngIf="cycle.image" [src]="cycle.image" [alt]="cycle.theme" />
+                <i *ngIf="!cycle.image" class="fas fa-chalkboard-teacher"></i>
+              </div>
+              <h4>{{ cycle.theme }}</h4>
+              <p>{{ getFormateurNames(cycle) }}</p>
+              <a routerLink="/user/formations" class="btn-enroll-mini">Voir</a>
+            </div>
+          </div>
+
+          <ng-template #noRecommended>
+            <div class="empty-state">
+              <i class="fas fa-check-double"></i>
+              <p>Pas de données</p>
+            </div>
+          </ng-template>
+        </section>
+      </ng-container>
+    </div>
+  </main>
+</div>

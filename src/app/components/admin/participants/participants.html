@@ -1,0 +1,311 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-name">{{ 'admin.brandName' | translate }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">{{ 'common.navigation' | translate }}</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/admin/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+              <i class="fas fa-chart-line nav-icon"></i>
+              <span>{{ 'admin.menu.dashboard' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/cycles" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>{{ 'admin.menu.cycles' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/formateurs" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-chalkboard-teacher nav-icon"></i>
+              <span>{{ 'admin.menu.formateurs' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>{{ 'admin.menu.participants' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/etudiants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user-graduate nav-icon"></i>
+              <span>{{ 'admin.menu.students' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card">
+        <div class="user-avatar">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ 'admin.profile.admin' | translate }}</span>
+          <span class="user-role">{{ 'admin.profile.superAdmin' | translate }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>{{ 'common.logout' | translate }}</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>{{ 'admin.participants.title' | translate }}</h1>
+        <p class="header-subtitle">{{ 'admin.participants.subtitle' | translate }}</p>
+      </div>
+      <div class="header-right">
+        <button class="btn-icon"><i class="fas fa-bell"></i></button>
+        <button class="btn-icon"><i class="fas fa-cog"></i></button>
+        <div class="admin-profile">
+          <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+          <div class="profile-info">
+            <span class="profile-name">Administrateur</span>
+            <span class="profile-role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      <!-- Flash messages -->
+      <div class="flash-success" *ngIf="successMessage">
+        <i class="fas fa-check-circle"></i> {{ successMessage }}
+      </div>
+      <div class="flash-error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Stats -->
+      <section class="stats-overview">
+        <div class="stat-card stat-primary">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-details">
+            <h3 class="stat-value">{{participants.length}}</h3>
+            <p class="stat-label">{{ 'admin.participants.stats.total' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-card stat-success">
+          <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+          <div class="stat-details">
+            <h3 class="stat-value">856</h3>
+            <p class="stat-label">{{ 'admin.participants.stats.active' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-card stat-info">
+          <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+          <div class="stat-details">
+            <h3 class="stat-value">423</h3>
+            <p class="stat-label">{{ 'admin.participants.stats.certified' | translate }}</p>
+          </div>
+        </div>
+        <div class="stat-card stat-warning">
+          <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          <div class="stat-details">
+            <h3 class="stat-value">35</h3>
+            <p class="stat-label">{{ 'admin.participants.stats.pending' | translate }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Form -->
+      <section class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i class="fas fa-user-plus"></i>
+            {{ 'admin.participants.form.title' | translate }}
+          </h2>
+          <button class="btn-toggle" (click)="toggleForm()">
+            <i class="fas" [class.fa-chevron-up]="showForm" [class.fa-chevron-down]="!showForm"></i>
+          </button>
+        </div>
+
+        <form *ngIf="showForm" (ngSubmit)="addParticipant()" class="add-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-user"></i> {{ 'admin.participants.form.name' | translate }}</label>
+              <input type="text" class="form-input" [(ngModel)]="newParticipant.nom_prenom" name="nom_prenom" placeholder="{{ 'admin.participants.form.placeholderName' | translate }}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-id-card"></i> {{ 'admin.participants.form.cin' | translate }}</label>
+              <input type="number" class="form-input" [(ngModel)]="newParticipant.cin" name="cin" placeholder="{{ 'admin.participants.form.placeholderCin' | translate }}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-building"></i> Entreprise</label>
+              <input type="text" class="form-input" [(ngModel)]="newParticipant.entreprise" name="entreprise" placeholder="Entreprise" />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-phone"></i> Téléphone *</label>
+              <input type="tel" class="form-input" [(ngModel)]="newParticipant.tel_fix" name="tel_fix" placeholder="Numéro de téléphone" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+              <input type="email" class="form-input" [(ngModel)]="newParticipant.email" name="email" placeholder="Email" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="resetForm()"><i class="fas fa-times"></i> Annuler</button>
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Table -->
+      <section class="table-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-list"></i> Liste des Participants</h2>
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Rechercher..." />
+            </div>
+            <button class="btn-export"><i class="fas fa-download"></i> Exporter</button>
+          </div>
+        </div>
+
+        <div class="table-container" *ngIf="participants.length > 0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>CIN</th>
+                <th>Entreprise</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-row" *ngFor="let participant of participants">
+                <td>
+                  <div class="participant-info">
+                    <div class="participant-avatar">
+                      <img *ngIf="participant.image; else defaultParticipantAvatar" [src]="participant.image" [alt]="participant.nom_prenom" />
+                      <ng-template #defaultParticipantAvatar>
+                        <i class="fas fa-user"></i>
+                      </ng-template>
+                    </div>
+                    <div class="participant-details">
+                      <span class="participant-name">{{participant.nom_prenom}}</span>
+                      <span class="participant-id">#PAR{{participant.id}}</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="cin-badge">{{participant.cin}}</span></td>
+                <td>{{participant.entreprise || 'N/A'}}</td>
+                <td>{{participant.tel_fix}}</td>
+                <td>{{participant.email || 'N/A'}}</td>
+                <td><span class="status-badge status-active">Actif</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-action" title="Voir" (click)="openDetail(participant)"><i class="fas fa-eye"></i></button>
+                    <button class="btn-action" title="Modifier" (click)="openEdit(participant)"><i class="fas fa-edit"></i></button>
+                    <button class="btn-action btn-danger" (click)="deleteParticipant(participant.id)" title="Supprimer"><i class="fas fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" *ngIf="participants.length === 0">
+          <div class="empty-icon"><i class="fas fa-users"></i></div>
+          <h3>Aucun participant</h3>
+          <p>Commencez par ajouter votre premier participant</p>
+          <button class="btn-primary" (click)="showForm = true"><i class="fas fa-plus"></i> Ajouter un Participant</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ══ View Participant Detail Modal ══ -->
+<div class="overlay" *ngIf="selectedParticipant" (click)="closeDetail()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeDetail()"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user"></i> Détails du participant</h2>
+    <div class="edit-form">
+      <div class="form-group">
+        <label>Nom</label>
+        <p>{{ selectedParticipant.nom_prenom }}</p>
+      </div>
+      <div class="form-group">
+        <label>CIN</label>
+        <p>{{ selectedParticipant.cin }}</p>
+      </div>
+      <div class="form-group">
+        <label>Entreprise</label>
+        <p>{{ selectedParticipant.entreprise || 'N/A' }}</p>
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <p>{{ selectedParticipant.tel_fix || '—' }}</p>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <p>{{ selectedParticipant.email || 'N/A' }}</p>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-save" (click)="closeDetail()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Edit Participant Modal ══ -->
+<div class="overlay" *ngIf="editingParticipant" (click)="closeEdit()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeEdit()"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-user-edit"></i> Modifier le participant</h2>
+
+    <div class="edit-form">
+      <div class="form-group">
+        <label>Nom et Prénom *</label>
+        <input type="text" [(ngModel)]="editForm.nom_prenom" placeholder="Nom complet" />
+      </div>
+      <div class="form-group">
+        <label>CIN *</label>
+        <input type="number" [(ngModel)]="editForm.cin" placeholder="Numéro CIN" />
+      </div>
+      <div class="form-group">
+        <label>Entreprise</label>
+        <input type="text" [(ngModel)]="editForm.entreprise" placeholder="Entreprise" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone *</label>
+        <input type="tel" [(ngModel)]="editForm.tel_fix" placeholder="Numéro de téléphone" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="editForm.email" placeholder="Email" />
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeEdit()">Annuler</button>
+      <button class="btn-save" (click)="saveEdit()" [disabled]="editing">
+        <i class="fas fa-spinner fa-spin" *ngIf="editing"></i>
+        <i class="fas fa-check" *ngIf="!editing"></i>
+        {{ editing ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </div>
+</div>

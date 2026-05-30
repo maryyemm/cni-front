@@ -1,0 +1,291 @@
+.certificate-send-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  border-radius: 12px;
+  min-width: 500px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Header Styling */
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid #e8eef5;
+  padding-bottom: 16px;
+}
+
+.header-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.header-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+/* Student Info Section */
+.student-info-section {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #667eea;
+  min-width: 120px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  color: #2d3748;
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* Form Section */
+.certificate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  padding-bottom: 0;
+}
+
+::ng-deep .mat-mdc-form-field-outline {
+  color: #e2e8f0;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-form-field-outline {
+  color: #667eea;
+}
+
+::ng-deep .mat-mdc-form-field-label {
+  color: #718096;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-form-field-label {
+  color: #667eea;
+}
+
+::ng-deep .mat-mdc-input-element {
+  color: #2d3748;
+  font-size: 14px;
+}
+
+::ng-deep .mat-mdc-form-field-error {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Field Error State */
+.field-error {
+  color: #f56565 !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-error .mat-mdc-form-field-outline {
+  color: #fc8181 !important;
+}
+
+/* Info Message */
+.info-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, #e6f3ff 0%, #f0f7ff 100%);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid #4299e1;
+}
+
+.info-message svg {
+  width: 20px;
+  height: 20px;
+  color: #3182ce;
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: currentColor;
+}
+
+.info-message span {
+  font-size: 14px;
+  color: #2c5aa0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.btn-cancel,
+.btn-send {
+  min-width: 120px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cancel {
+  border: 2px solid #cbd5e0;
+  color: #2d3748;
+  background: white;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: #f7fafc;
+  border-color: #a0aec0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-send {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-send:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-send:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+::ng-deep .mat-mdc-progress-spinner {
+  display: inline-block;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .certificate-send-container {
+    min-width: auto;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .dialog-header h2 {
+    font-size: 18px;
+  }
+
+  .student-info-section {
+    gap: 8px;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .button-group {
+    flex-direction: column-reverse;
+  }
+
+  .btn-cancel,
+  .btn-send {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certificate-send-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Print Styles */
+@media print {
+  .certificate-send-container {
+    box-shadow: none;
+    background: white;
+    border: 1px solid #e2e8f0;
+  }
+
+  .button-group {
+    display: none;
+  }
+}
+.cert-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}

@@ -1,0 +1,63 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+      <span class="brand-name">CNI Learning</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <span class="nav-label">Navigation</span>
+      <ul class="nav-list">
+        <li>
+          <a routerLink="/user/dashboard" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+            <i class="fas fa-house nav-icon"></i>
+            <span>Accueil</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/user/formations" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-book-open nav-icon"></i>
+            <span>Formations</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/user/inscriptions" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-clipboard-list nav-icon"></i>
+            <span>Mes Inscriptions</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/user/profile" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-user nav-icon"></i>
+            <span>Mon Profil</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-separator"></div>
+    <div class="user-card" *ngIf="authService.currentUser$ | async as user">
+      <div class="user-avatar">
+        <img *ngIf="user.image; else avatarFallback" [src]="user.image" [alt]="user.nom_complet" />
+        <ng-template #avatarFallback>
+          <span>{{ user.nom_complet?.charAt(0)?.toUpperCase() }}</span>
+        </ng-template>
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ user.nom_complet }}</span>
+        <span class="user-role">Étudiant</span>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt nav-icon"></i>
+      <span>Déconnexion</span>
+    </button>
+  </div>
+</aside>
+
+<app-student-ai-assistant></app-student-ai-assistant>

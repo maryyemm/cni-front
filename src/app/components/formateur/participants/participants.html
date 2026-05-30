@@ -1,0 +1,225 @@
+<div class="formateur-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chalkboard-teacher"></i></div>
+        <span class="brand-name">CNI Learning</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">Navigation</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/formateur/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+              <i class="fas fa-house nav-icon"></i>
+              <span>Accueil</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/formations" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>Mes Formations</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>Participants</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/support-cours" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-file-alt nav-icon"></i>
+              <span>Support de cours</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/formateur/profile" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user nav-icon"></i>
+              <span>Mon Profil</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card" *ngIf="authService.currentUser$ | async as user">
+        <div class="user-avatar">
+          <img *ngIf="user.image; else avatarFallback" [src]="user.image" [alt]="user.nom_complet" />
+          <ng-template #avatarFallback>
+            <span>{{ user.nom_complet?.charAt(0)?.toUpperCase() }}</span>
+          </ng-template>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ user.nom_complet }}</span>
+          <span class="user-role">Formateur</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="formateur-main">
+    <header class="formateur-header">
+      <div>
+        <h1>Participants</h1>
+        <p>{{ uniqueParticipants.length }} participant(s) inscrits à vos formations</p>
+      </div>
+    </header>
+
+    <div class="loading" *ngIf="isLoading">
+      <i class="fas fa-spinner fa-spin"></i> Chargement...
+    </div>
+
+    <div class="empty-state" *ngIf="!isLoading && uniqueParticipants.length === 0">
+      <i class="fas fa-users"></i>
+      <p>Aucun participant inscrit à vos formations pour le moment.</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="!isLoading && uniqueParticipants.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Formations</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of uniqueParticipants">
+            <td>
+              <div class="participant-cell">
+                <div class="p-avatar">
+                  <img *ngIf="p.image" [src]="p.image" alt="photo" />
+                  <i *ngIf="!p.image" class="fas fa-user"></i>
+                </div>
+                <span>{{ p.nom_complet }}</span>
+              </div>
+            </td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.telephone || '—' }}</td>
+            <td>
+              <span class="formation-badge" *ngFor="let f of formationsOf(p.id)">
+                {{ f.num_act }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-view" (click)="openDetail(p)">
+                <i class="fas fa-eye"></i> Détails
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Detail overlay -->
+<div class="overlay" *ngIf="selected" (click)="closeDetail()">
+  <div class="detail-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeDetail()"><i class="fas fa-times"></i></button>
+
+    <div class="detail-avatar">
+      <img *ngIf="selected.image" [src]="selected.image" alt="photo" />
+      <i *ngIf="!selected.image" class="fas fa-user-circle"></i>
+    </div>
+
+    <h2>{{ selected.nom_complet }}</h2>
+
+    <div class="detail-info">
+      <div class="info-row"><i class="fas fa-envelope"></i><span>{{ selected.email }}</span></div>
+      <div class="info-row" *ngIf="selected.telephone"><i class="fas fa-phone"></i><span>{{ selected.telephone }}</span></div>
+    </div>
+
+    <div class="detail-formations">
+      <h3><i class="fas fa-book-open"></i> Formations inscrites</h3>
+      <div class="formation-item" *ngFor="let f of formationsOf(selected.id)">
+        <div class="fi-badge">{{ f.num_act }}</div>
+        <div class="fi-info">
+          <div class="fi-theme">{{ f.cycle_theme }}</div>
+          <div class="fi-date">Inscrit le {{ f.date_inscription | date:'dd/MM/yyyy' }}</div>
+        </div>
+        <!-- Bouton certificat par formation -->
+        <button
+          class="btn-cert"
+          [class.sent]="hasCert(selected.id, f.cycle_id)"
+          (click)="openCertModal(selected, f)"
+          [disabled]="hasCert(selected.id, f.cycle_id)">
+          <i class="fas" [class.fa-certificate]="!hasCert(selected.id, f.cycle_id)"
+                         [class.fa-check-circle]="hasCert(selected.id, f.cycle_id)"></i>
+          {{ hasCert(selected.id, f.cycle_id) ? 'Certificat envoyé' : 'Envoyer certificat' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="overlay" *ngIf="showCertModal" (click)="closeCertModal()">
+  <div class="cert-modal" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeCertModal()"><i class="fas fa-times"></i></button>
+
+    <h2><i class="fas fa-certificate"></i> Envoyer un certificat</h2>
+
+    <div class="cert-recipient" *ngIf="certParticipant && certFormation">
+      <p><strong>Participant :</strong> {{ certParticipant.nom_complet }}</p>
+      <p><strong>Formation :</strong> {{ certFormation.cycle_theme }} ({{ certFormation.num_act }})</p>
+    </div>
+
+    <div class="cert-form">
+      <label>Titre du certificat <span class="required">*</span></label>
+      <input type="text" [(ngModel)]="certTitre" placeholder="Ex: Certificat de participation" />
+
+      <label>Description (optionnel)</label>
+      <textarea [(ngModel)]="certDescription" rows="3"
+        placeholder="Ex: A complété avec succès la formation..."></textarea>
+
+      <label>Fichier du certificat <span class="required">*</span></label>
+      <div class="file-upload-wrapper">
+        <label class="file-upload-button" for="certFileInput">
+          <i class="fas fa-upload"></i>
+          Choisir un fichier
+        </label>
+        <input
+          id="certFileInput"
+          type="file"
+          accept=".pdf,image/png,image/jpeg"
+          (change)="onCertFileChange($event)"
+          hidden
+        />
+        <span class="file-name" *ngIf="certFileName">{{ certFileName }}</span>
+        <span class="file-placeholder" *ngIf="!certFileName">Formats acceptés: PDF, PNG, JPG</span>
+      </div>
+    </div>
+
+    <div class="cert-feedback success" *ngIf="certSuccess">
+      <i class="fas fa-check-circle"></i> {{ certSuccess }}
+    </div>
+    <div class="cert-feedback error" *ngIf="certError">
+      <i class="fas fa-exclamation-circle"></i> {{ certError }}
+    </div>
+
+    <div class="cert-actions">
+      <button class="btn-cancel" (click)="closeCertModal()" [disabled]="certLoading">Annuler</button>
+      <button class="btn-send" (click)="submitCertificate()" [disabled]="certLoading || !certTitre.trim()">
+        <i class="fas fa-spinner fa-spin" *ngIf="certLoading"></i>
+        <i class="fas fa-paper-plane" *ngIf="!certLoading"></i>
+        {{ certLoading ? 'Envoi...' : 'Envoyer' }}
+      </button>
+    </div>
+  </div>
+</div>

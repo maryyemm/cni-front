@@ -1,0 +1,307 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-name">{{ 'admin.brandName' | translate }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">{{ 'common.navigation' | translate }}</span>
+        <ul class="nav-list">
+          <li>
+            <a routerLink="/admin/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+              <i class="fas fa-chart-line nav-icon"></i>
+              <span>{{ 'admin.menu.dashboard' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/cycles" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-book-open nav-icon"></i>
+              <span>{{ 'admin.menu.cycles' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/formateurs" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-chalkboard-teacher nav-icon"></i>
+              <span>{{ 'admin.menu.formateurs' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/participants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-users nav-icon"></i>
+              <span>{{ 'admin.menu.participants' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/admin/etudiants" routerLinkActive="active" class="nav-item">
+              <i class="fas fa-user-graduate nav-icon"></i>
+              <span>{{ 'admin.menu.students' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-separator"></div>
+      <div class="user-card">
+        <div class="user-avatar">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ 'admin.profile.admin' | translate }}</span>
+          <span class="user-role">{{ 'admin.profile.superAdmin' | translate }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt nav-icon"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>{{ 'admin.dashboard.title' | translate }}</h1>
+        <p class="header-subtitle">{{ 'admin.dashboard.subtitle' | translate }}</p>
+      </div>
+      <div class="header-right">
+        <app-notification-bell></app-notification-bell>
+        <button class="btn-icon" [title]="'common.settings' | translate">
+          <i class="fas fa-cog"></i>
+        </button>
+        <div class="admin-profile">
+          <div class="profile-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div class="profile-info">
+            <span class="profile-name">{{ 'admin.profile.admin' | translate }}</span>
+            <span class="profile-role">{{ 'admin.profile.superAdmin' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+      <!-- Stats Overview -->
+      <section class="stats-overview">
+        <div class="stat-card stat-primary">
+          <div class="stat-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">42</h3>
+            <p class="stat-label">{{ 'admin.dashboard.activeFormations' | translate }}</p>
+            <span class="stat-trend positive">
+              <i class="fas fa-arrow-up"></i> {{ 'admin.dashboard.trendMonth' | translate }}
+            </span>
+          </div>
+          <a routerLink="/admin/cycles" class="stat-link">
+            {{ 'admin.dashboard.manageLink' | translate }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="stat-card stat-success">
+          <div class="stat-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">87</h3>
+            <p class="stat-label">{{ 'admin.dashboard.trainers' | translate }}</p>
+            <span class="stat-trend positive">
+              <i class="fas fa-arrow-up"></i> +5 nouveaux
+            </span>
+          </div>
+          <a routerLink="/admin/formateurs" class="stat-link">
+            {{ 'admin.dashboard.manageLink' | translate }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="stat-card stat-info">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">1,234</h3>
+            <p class="stat-label">{{ 'admin.dashboard.participants' | translate }}</p>
+            <span class="stat-trend positive">
+              <i class="fas fa-arrow-up"></i> +12% ce mois
+            </span>
+          </div>
+          <a routerLink="/admin/participants" class="stat-link">
+            {{ 'admin.dashboard.manageLink' | translate }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="stat-card stat-warning">
+          <div class="stat-icon">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">567</h3>
+            <p class="stat-label">{{ 'admin.dashboard.certificates' | translate }}</p>
+            <span class="stat-trend neutral">
+              <i class="fas fa-minus"></i> {{ 'admin.dashboard.trendMonth' | translate }}
+            </span>
+          </div>
+          <a href="#" class="stat-link">
+            {{ 'admin.dashboard.manageLink' | translate }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+        <h2 class="section-title">{{ 'admin.dashboard.quickActionsTitle' | translate }}</h2>
+        <div class="actions-grid">
+          <div class="action-item" routerLink="/admin/cycles">
+            <div class="action-icon">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="action-content">
+              <h3>{{ 'admin.dashboard.viewFormations' | translate }}</h3>
+              <p>{{ 'admin.dashboard.consultFormations' | translate }}</p>
+            </div>
+            <i class="fas fa-chevron-right action-arrow"></i>
+          </div>
+
+          <div class="action-item" routerLink="/admin/formateurs">
+            <div class="action-icon">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="action-content">
+              <h3>{{ 'admin.dashboard.viewFormateurs' | translate }}</h3>
+              <p>{{ 'admin.dashboard.consultFormateurs' | translate }}</p>
+            </div>
+            <i class="fas fa-chevron-right action-arrow"></i>
+          </div>
+
+          <div class="action-item" routerLink="/admin/participants">
+            <div class="action-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="action-content">
+              <h3>{{ 'admin.dashboard.manageEnrollments' | translate }}</h3>
+              <p>{{ 'admin.dashboard.validateRequests' | translate }}</p>
+            </div>
+            <i class="fas fa-chevron-right action-arrow"></i>
+          </div>
+
+          <div class="action-item" routerLink="/admin/etudiants">
+            <div class="action-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="action-content">
+              <h3>{{ 'admin.dashboard.studentList' | translate }}</h3>
+              <p>{{ 'admin.dashboard.viewStudents' | translate }}</p>
+            </div>
+            <i class="fas fa-chevron-right action-arrow"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity & Stats Charts -->
+      <div class="dashboard-grid">
+        <!-- Recent Activity -->
+        <section class="activity-section">
+          <div class="section-header">
+            <h2 class="section-title">Activités Récentes</h2>
+            <button class="btn-view-all">Tout voir</button>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon activity-success">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="activity-content">
+                <h4>Nouveau formateur validé</h4>
+                <p>Mohamed Trabelsi a été ajouté comme formateur</p>
+                <span class="activity-time">Il y a 15 min</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon activity-primary">
+                <i class="fas fa-book"></i>
+              </div>
+              <div class="activity-content">
+                <h4>Formation mise à jour</h4>
+                <p>Cybersécurité Avancée - Nouveau contenu ajouté</p>
+                <span class="activity-time">Il y a 1h</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon activity-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="activity-content">
+                <h4>Demandes en attente</h4>
+                <p>15 inscriptions à valider</p>
+                <span class="activity-time">Il y a 2h</span>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon activity-info">
+                <i class="fas fa-certificate"></i>
+              </div>
+              <div class="activity-content">
+                <h4>Certificats générés</h4>
+                <p>23 certificats pour "Dev Web"</p>
+                <span class="activity-time">Il y a 3h</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- System Status -->
+        <section class="system-status">
+          <h2 class="section-title">État du Système</h2>
+          <div class="status-items">
+            <div class="status-item">
+              <div class="status-header">
+                <span class="status-label">Base de données</span>
+                <span class="status-badge status-online">En ligne</span>
+              </div>
+              <div class="status-bar">
+                <div class="status-fill" style="width: 85%"></div>
+              </div>
+              <p class="status-text">85% d'utilisation</p>
+            </div>
+
+            <div class="status-item">
+              <div class="status-header">
+                <span class="status-label">Serveur API</span>
+                <span class="status-badge status-online">En ligne</span>
+              </div>
+              <div class="status-bar">
+                <div class="status-fill" style="width: 60%"></div>
+              </div>
+              <p class="status-text">60% de charge</p>
+            </div>
+
+            <div class="status-item">
+              <div class="status-header">
+                <span class="status-label">Stockage</span>
+                <span class="status-badge status-warning">Attention</span>
+              </div>
+              <div class="status-bar">
+                <div class="status-fill status-warning-fill" style="width: 92%"></div>
+              </div>
+              <p class="status-text">92% utilisé</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>

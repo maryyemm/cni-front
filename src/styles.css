@@ -1,0 +1,55 @@
+/* Import Unified Theme */
+@import './theme.css';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-gray-50);
+  direction: ltr;
+  text-align: start;
+}
+
+/* Target Angular's host element */
+app-root {
+  display: block;
+  height: 100%;
+  width: 100%;
+  direction: inherit;
+  text-align: inherit;
+}
+
+/* If your component has a host, add this too */
+app-signup, app-register, app-auth, app-login, app-landing,
+app-dashboard, app-etudiants, app-formateurs, app-formations {
+  display: block;
+  height: 100%;
+  width: 100%;
+  direction: inherit;
+  text-align: inherit;
+}
+
+.profile-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}

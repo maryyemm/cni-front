@@ -1,0 +1,540 @@
+/* ========================================
+   RTL Support for Arabic Language
+   ======================================== */
+
+/* Base RTL Direction */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] * {
+  direction: rtl;
+}
+
+/* ========================================
+   Layout Components
+   ======================================== */
+
+/* Keep normal flex direction - sidebar stays on left */
+[dir="rtl"] .admin-layout,
+[dir="rtl"] .user-layout {
+  flex-direction: row;
+}
+
+/* Sidebar positioning - Keep on LEFT in RTL */
+[dir="rtl"] .admin-sidebar,
+[dir="rtl"] .user-sidebar {
+  left: 0;
+  right: auto;
+}
+
+/* Main content margins - Content fills right side */
+[dir="rtl"] .admin-main,
+[dir="rtl"] .user-main {
+  margin-left: 280px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+
+/* Navigation menu items */
+[dir="rtl"] .nav-menu a,
+[dir="rtl"] .sidebar-menu a {
+  flex-direction: row-reverse;
+}
+
+/* Nav icons */
+[dir="rtl"] .nav-menu i,
+[dir="rtl"] .sidebar-menu i {
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Forms & Inputs
+   ======================================== */
+
+/* Text alignment in inputs */
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea {
+  text-align: right;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+/* Form labels */
+[dir="rtl"] label {
+  text-align: right;
+}
+
+/* Form groups */
+[dir="rtl"] .form-group {
+  text-align: right;
+}
+
+/* Input icons */
+[dir="rtl"] .input-icon {
+  left: auto;
+  right: 16px;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+/* Button icons */
+[dir="rtl"] button i,
+[dir="rtl"] .btn i {
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+/* Button groups */
+[dir="rtl"] .btn-group {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   Cards & Panels
+   ======================================== */
+
+/* Stat cards */
+[dir="rtl"] .stat-card {
+  text-align: right;
+}
+
+/* Card headers */
+[dir="rtl"] .card-header {
+  flex-direction: row-reverse;
+}
+
+/* Card icons */
+[dir="rtl"] .card-icon {
+  margin-left: 16px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+/* Table alignment */
+[dir="rtl"] table {
+  text-align: right;
+}
+
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right;
+}
+
+/* Table actions */
+[dir="rtl"] .table-actions {
+  flex-direction: row-reverse;
+}
+
+/* Action buttons container */
+[dir="rtl"] .action-buttons {
+  flex-direction: row-reverse;
+}
+
+/* Form actions */
+[dir="rtl"] .form-actions {
+  flex-direction: row-reverse;
+}
+
+/* Header actions */
+[dir="rtl"] .header-actions {
+  flex-direction: row-reverse;
+}
+
+/* Search box */
+[dir="rtl"] .search-box {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-box i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+[dir="rtl"] .search-box input {
+  padding-right: 40px;
+  padding-left: 16px;
+}
+
+/* ========================================
+   Header & Profile
+   ======================================== */
+
+/* Admin header */
+[dir="rtl"] .admin-header,
+[dir="rtl"] .user-topbar {
+  flex-direction: row-reverse;
+}
+
+/* Header left and right sections */
+[dir="rtl"] .header-left {
+  text-align: right;
+}
+
+[dir="rtl"] .header-right {
+  flex-direction: row-reverse;
+}
+
+/* Profile section */
+[dir="rtl"] .admin-profile,
+[dir="rtl"] .profile-card {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .profile-info {
+  text-align: right;
+  margin-right: 12px;
+  margin-left: 0;
+}
+
+[dir="rtl"] .profile-avatar {
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Sidebar Specific
+   ======================================== */
+
+/* Logo section */
+[dir="rtl"] .logo-section {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .logo-icon {
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+/* Sidebar footer */
+[dir="rtl"] .sidebar-footer {
+  text-align: right;
+}
+
+/* Sidebar navigation titles */
+[dir="rtl"] .nav-title {
+  text-align: right;
+}
+
+/* Logout button */
+[dir="rtl"] .logout-btn {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .logout-btn i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Notifications & Badges
+   ======================================== */
+
+/* Badge positioning */
+[dir="rtl"] .badge-notif {
+  left: auto;
+  right: -8px;
+}
+
+/* Notification items */
+[dir="rtl"] .notification-item {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   Dropdowns & Menus
+   ======================================== */
+
+/* Dropdown menus */
+[dir="rtl"] .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+/* Menu items */
+[dir="rtl"] .menu-item {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   Stats & Progress
+   ======================================== */
+
+/* Stat cards layout */
+[dir="rtl"] .stats-overview {
+  direction: rtl;
+}
+
+[dir="rtl"] .stat-details {
+  text-align: right;
+}
+
+/* Progress bars */
+[dir="rtl"] .progress-bar {
+  transform-origin: right;
+}
+
+/* ========================================
+   Formation Cards (User Section)
+   ======================================== */
+
+/* Formation card content */
+[dir="rtl"] .formation-card {
+  text-align: right;
+}
+
+[dir="rtl"] .formation-meta {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .formation-meta i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Search & Filters
+   ======================================== */
+
+/* Search bar */
+[dir="rtl"] .search-bar {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-input {
+  text-align: right;
+  padding-right: 48px;
+  padding-left: 16px;
+}
+
+[dir="rtl"] .search-icon {
+  left: auto;
+  right: 16px;
+}
+
+/* Filter groups */
+[dir="rtl"] .filter-group {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   Modals & Dialogs
+   ======================================== */
+
+/* Modal header */
+[dir="rtl"] .modal-header {
+  flex-direction: row-reverse;
+}
+
+/* Modal close button */
+[dir="rtl"] .modal-close {
+  left: 24px;
+  right: auto;
+}
+
+/* ========================================
+   Breadcrumbs
+   ======================================== */
+
+[dir="rtl"] .breadcrumb {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .breadcrumb-separator {
+  transform: scaleX(-1);
+}
+
+/* ========================================
+   Tabs
+   ======================================== */
+
+[dir="rtl"] .tabs-navigation {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .tab-btn {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .tab-btn i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Inscriptions & Certificates
+   ======================================== */
+
+[dir="rtl"] .enrollment-card {
+  text-align: right;
+}
+
+[dir="rtl"] .enrollment-meta {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .enrollment-actions {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .certificate-card {
+  text-align: right;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+  [dir="rtl"] .admin-main,
+  [dir="rtl"] .user-main {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  [dir="rtl"] .admin-sidebar,
+  [dir="rtl"] .user-sidebar {
+    right: -280px;
+  }
+
+  [dir="rtl"] .admin-sidebar.active,
+  [dir="rtl"] .user-sidebar.active {
+    right: 0;
+  }
+}
+
+/* ========================================
+   Language Switcher
+   ======================================== */
+
+[dir="rtl"] .language-switcher {
+  flex-direction: row-reverse;
+}
+
+/* ========================================
+   Section Headers & Titles
+   ======================================== */
+
+[dir="rtl"] .section-header {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .section-title {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .section-title i {
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Cycle/Formation Display Elements
+   ======================================== */
+
+[dir="rtl"] .cycle-theme {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+[dir="rtl"] .cycle-theme i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+[dir="rtl"] .cycle-number {
+  text-align: right;
+}
+
+[dir="rtl"] .salle-badge {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .salle-badge i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+[dir="rtl"] .status-badge {
+  text-align: center;
+}
+
+/* ========================================
+   Form Labels
+   ======================================== */
+
+[dir="rtl"] .form-label {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .form-label i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+/* ========================================
+   Button Icons RTL
+   ======================================== */
+
+[dir="rtl"] .btn-primary i,
+[dir="rtl"] .btn-secondary i,
+[dir="rtl"] .btn-export i {
+  margin-left: 8px;
+  margin-right: 0;
+}
+
+[dir="rtl"] .btn-toggle {
+  transform: scaleX(-1);
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left !important;
+}
+
+[dir="rtl"] .float-left {
+  float: right !important;
+}
+
+[dir="rtl"] .float-right {
+  float: left !important;
+}
+
+[dir="rtl"] .ml-1 { margin-right: 0.25rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-2 { margin-right: 0.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-3 { margin-right: 1rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ml-4 { margin-right: 1.5rem !important; margin-left: 0 !important; }
+
+[dir="rtl"] .mr-1 { margin-left: 0.25rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-2 { margin-left: 0.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-3 { margin-left: 1rem !important; margin-right: 0 !important; }
+[dir="rtl"] .mr-4 { margin-left: 1.5rem !important; margin-right: 0 !important; }
+
+[dir="rtl"] .pl-1 { padding-right: 0.25rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pl-2 { padding-right: 0.5rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pl-3 { padding-right: 1rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pl-4 { padding-right: 1.5rem !important; padding-left: 0 !important; }
+
+[dir="rtl"] .pr-1 { padding-left: 0.25rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pr-2 { padding-left: 0.5rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pr-3 { padding-left: 1rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pr-4 { padding-left: 1.5rem !important; padding-right: 0 !important; }

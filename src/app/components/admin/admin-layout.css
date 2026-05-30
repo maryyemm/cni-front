@@ -1,0 +1,46 @@
+/* This file contains shared styles for all admin pages
+   Import this in each admin component's CSS file with: @import '../admin-layout.css'; */
+
+/* Admin Layout Base - See admin/dashboard/dashboard.css for full sidebar styles */
+
+/* Shared Page Container */
+.admin-page-container {
+  padding: var(--spacing-2xl);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Shared Page Header */
+.page-header-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.page-header-section h1 {
+  font-size: var(--font-size-3xl);
+  color: var(--color-primary-dark);
+  margin: 0 0 0.5rem;
+}
+
+.page-header-section p {
+  font-size: var(--font-size-md);
+  color: var(--color-gray-600);
+  margin: 0;
+}
+
+/* Shared Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* Shared Content Card */
+.content-card {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+}
